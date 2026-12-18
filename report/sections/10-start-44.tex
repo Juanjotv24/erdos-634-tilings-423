@@ -1,0 +1,239 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakTen}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={The crossing start at distance 44 (Section 10)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakTen}{\clearpage}
+  \begin{document}
+  \setcounter{section}{9}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 10
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{The crossing start at distance 44}\label{sec:start44}
+
+\subsection{The surviving word and its two exchanges}
+Assume the selected block at 61, a crossing at distance 60 and
+the unique bank edge of length 15 starting at distance 44. We use
+$L(s)=(61+15s/16,s/4)$ as in \S9. The word check excludes 550
+of the 555 candidates by trees and four more by reusable rules.
+The remaining word (\textsc{certified}, F01) is
+\[
+                        \texttt{CCxxxyxxxx}.
+\]
+It describes ten tiles, each to the left of the directed bank.
+With the 44 tiles of the 61a crossing seed this gives 54 actual
+placements in our chosen representative. The normalization changes
+only the right rhombus $VBRP$ of \S8.
+
+\begin{center}
+\begin{tikzpicture}[x=.168cm,y=1cm,font=\small]
+ \foreach \i/\j/\l in {0/16/C,16/32/C,32/36/x,36/40/x,40/44/x,44/59/y,59/63/x,63/67/x,67/71/x,71/75/x}{
+ \filldraw[draw=teal!70!black,fill=teal!8] (\i,0) rectangle (\j,.60);
+ \node at ({(\i+\j)/2},.30) {\texttt{\l}};
+ }
+ \foreach \i in {0,16,32,36,40,44,59,63,67,71,75}
+   \node[below,font=\footnotesize] at (\i,0) {$\i$};
+ \draw[very thick,orange!85!black] (0,.67)--(16,.67) (59,.67)--(75,.67);
+ \node[above] at (8,.72) {$R(U,h_+)$};
+ \node[above] at (67,.72) {$R(L(59),h_-)$};
+ \draw[thick,dashed] (60,-.48)--(60,.61);
+ \node[below] at (60,-.50) {$P$};
+\end{tikzpicture}
+
+{\small The bank drawn to scale. $P$ lies one unit into the first
+\texttt{x} following \texttt{y}. Orange marks the two exchange intervals.}
+\end{center}
+
+\begin{proposition}[Two interruptions, \textsc{proved} given F01, F02]
+In a complete tiling in this branch, each of $R(U,h_+)$ and
+$R(L(59),h_-)$ must have a non-bank side interrupted by a tile
+interior.
+\end{proposition}
+\begin{proof}
+The first claim follows from \S9.3. On the second interval the
+four \texttt{x}'s run from 59 to 75. If the perimeter were closed,
+the second exchange would replace them by \texttt{c}. The
+replacement still crosses 60 and leaves the start 44 unchanged.
+The resulting word \texttt{CCxxxyc} is excluded by F01. The
+containment and disjointness checks in W08 verify both exchanges
+against the prescribed seed and unaffected bank tiles. Thus each
+perimeter has a point in a tile interior.
+\end{proof}
+This conclusion is local to the two perimeters. It does not require
+the same tile to interrupt both. The examples below show why these
+two conditions alone do not rule out the branch.
+\breakTen
+\subsection{Twelve gaps and seven exclusions}
+Write $b_i=(i,0)$ and $h=h_-=(-705/64,209/16)$. At the joints
+$L(32)$ and $L(59)$ the remaining angle is
+$\pi-\alpha-\gamma=\beta$. At the six listed interior joints
+between 4-edges or before \texttt{y}, it is
+$\pi-\beta-\gamma=\alpha$. At $Q=L(75)$ the cap angle $\gamma$
+and the last angle $\beta$ leave $\alpha$. At $b_{16},b_{31},b_{46}$
+one $\gamma$ and one $\alpha$ leave $\beta$.
+
+Each of these twelve sectors takes a single tile by rational
+independence. The two orders of its adjacent lengths give the two
+possible tiles. We number the bits from one, in table order. The
+vector column specifies one incident edge from the joint for bit
+zero. Bit one exchanges the lengths on the two rays. For $Q$,
+$G=(-31/16,15/4)$ points along the right leg towards the apex.
+
+\begin{center}
+\begin{tabular}{rclcr}
+Bit & Joint & One vector for 0 & Choices left & Rules against 1\\ \hline
+1 & $L(32)$ & $(-4,0)$ & 0,1 & --\\
+2 & $L(36)$ & $h$ & 0 & 188\\
+3 & $L(40)$ & $h$ & 0 & 655\\
+4 & $L(44)$ & $h$ & 0,1 & --\\
+5 & $L(59)$ & $(-4,0)$ & 0,1 & --\\
+6 & $L(63)$ & $h$ & 0 & 89\\
+7 & $L(67)$ & $h$ & 0 & 586\\
+8 & $L(71)$ & $h$ & 0 & 16,116\\
+9 & $L(75)$ & $(15/4)G$ & 0,1 & --\\
+10 & $b_{16}$ & $(0,4)$ & 0,1 & --\\
+11 & $b_{31}$ & $(0,4)$ & 0 & 4,347\\
+12 & $b_{46}$ & $(0,4)$ & 0 & 1,092\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Forced tiles (\textnormal{\scshape certified}, F03).}
+Each proof starts with the 54 placements and one contrary choice.
+The other eleven bits remain unspecified. The 23,073 rules are
+checked as in \S11.2. The forced triangles are
+\[
+ \begin{array}{ll}
+ \{L(s),L(s)+h,L(s+4)+h\}&s=36,40,63,67,71,\\
+ \{b_i,b_i+(15,4),b_i+(0,4)\}&i=31,46 .
+ \end{array}
+\]
+They lie outside the exchanged right rhombus and transfer unchanged
+to a 61c crossing. The last two and the first \texttt{C} cover
+$(31,4)$ to $(76,4)$ from below. This does not force the opposite
+bank to stop at both ends.
+
+\paragraph{Assignments (\textnormal{\scshape certified}, F04).}
+Bits $1,4,5,9,10$ remain free. The normalized representative now has
+$54+7=61$ fixed tiles. Choosing all remaining gaps gives 66 tiles
+for each of $2^5=32$ assignments.
+\breakTen
+\subsection{Area and simultaneous interruptions}
+\paragraph{Area test (\textnormal{\scshape certified}, F05).}
+The two choices at each gap overlap one another. Each choice is
+compatible with the 54 seed and word tiles and with either choice
+at every other gap. The checker verifies these statements with
+exact coordinates. Before using F03, all $2^{12}=4096$ assignments
+therefore fit locally. In every case the boundary walk of \S11.3
+finds one connected free component with area 357 tiles. This area
+test removes none of the assignments.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Configuration & Placed & Free components & Free area\\ \hline
+Seed and word &54&1&369\\
+All twelve gaps chosen &66&1&357\\
+Original local patch &154&1&269\\
+Patches for the 32 assignments &131--137&1&286--292
+\end{tabular}
+\end{center}
+
+\paragraph{Partial fillings (\textnormal{\scshape construction}, F06).}
+For each of the 32 assignments we exhibit a patch containing the
+66 prescribed tiles and covering
+\[
+               K=T_3(1,4)\cap\{x\ge59,\ y\le37\}
+\]
+in oblique coordinates. The two rhombi lie in $K$, as is checked
+at their vertices. The tests first verify the required subset,
+containment, congruence and pairwise disjointness of interiors.
+
+To verify coverage, take the boundary segments remaining after
+subtracting the placed tiles from the target. For every segment
+$uv$ off the target boundary the checker verifies
+\[
+       \max(x_u,x_v)<59 \quad\text{or}\quad \min(y_u,y_v)>37.
+\]
+Thus no free interior boundary enters $K$. Its relative interior
+is connected and contains covered points just above the base.
+It follows by closure that the patch covers $K$.
+
+For each rhombus the checker intersects the open sides other than
+the bank with tile interiors. On a side from $u$ to $v$ substitute
+$u+\lambda(v-u)$ into the three strict half-plane inequalities
+of a tile. A nonempty interval in $0<\lambda<1$ provides a rational
+midpoint and certifies interruption. The exported table gives the
+side, tile index and rational parameter for each witness. For example,
+in mask \texttt{000000000000}, side 1 of the first rhombus meets the
+interior of tile 104 at $107/248$, and side 2 of the second meets
+tile 58 at $97/128$. Indices here start at zero.
+
+Both interruptions can therefore occur in the same partial filling
+for each assignment. No patch in this construction is a tiling of
+the full target.
+\breakTen
+\subsection{Obstructions to extending the exhibited patches}
+\paragraph{Four short proofs (\textnormal{\scshape certified}, F07).}
+Group the 32 examples by bits 1 and 4. In each group eight patches
+share a small set of tile placements. The following indices refer to
+the displayed reference mask in the archive. Membership in another
+patch is checked by matching placements, independently of position
+in its list.
+
+\begin{center}
+\small
+\begin{tabular}{cclc}
+Bits & Reference mask & Starting tile indices & Forced replies\\ \hline
+00&\texttt{000000000000}&93, 95, 101, 109, 116&1\\
+01&\texttt{000100000000}&96, 98, 101, 117&1\\
+10&\texttt{100000000000}&99, 103, 115, 130, 132&2\\
+11&\texttt{100110000000}&81, 96, 102, 131&1
+\end{tabular}
+\end{center}
+
+For reproducibility, $(i,\tau)$ below selects the incidence tagged
+$\tau$ on tile $i$ as in \S11.2. A star selects the first forced
+reply. Only the starting tiles and successive forced replies enter
+each local contradiction.
+\[
+\begin{array}{c|l|c}
+\text{Bits}&\text{Activations in order}&\text{Last point}\\ \hline
+00&(109,4),(95,2)&(4429/64,803/16)\\
+01&(101,4),(96,1)&(4429/64,803/16)\\
+10&(103,4),(130,4),(*,2)&(1053/16,227/4)\\
+11&(102,4),(96,0)&(71569/1024,12639/256)
+\end{array}
+\]
+At each activation the checker tests all twelve possible responses.
+At every step before the last, just one is compatible with the
+current set, and this tile is added. At the last there are none.
+The points all have $y>37$, beyond the guaranteed coverage region.
+Every single incidence of the original 32 patches, considered
+separately before these additions, has a compatible response or is
+balanced by the boundary. Local availability does not imply that
+the replies coexist.
+
+The separate 154-tile example fails already with tiles 108 and 113.
+The departure tagged 4 of tile 113 at $(3737/32,375/8)$ has no reply
+compatible with those two tiles.
+
+\paragraph{What remains open (F08).}
+The four short proofs use placements shared by the supplied examples.
+We have no implication from a pair of bits to the presence of the
+listed tiles in an arbitrary filling. Eliminating start 44 requires
+ruling out all alternative continuations of all 32 assignments.
+A proof that every continuation forces one of the obstructions
+would suffice. The example checks establish no such assertion.
+
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

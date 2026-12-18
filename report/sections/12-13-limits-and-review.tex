@@ -1,0 +1,95 @@
+\section{Limits and open questions}
+\subsection{What would close origin 61?}
+A completion must have an endpoint at 60 or a crossing there.
+For a crossing, the normalization permits one ending to represent
+both. A normalized grid alone also allows an endpoint, so reversing
+that implication would drop a case. Sections 8 and 9 leave 103
+crossing and 200 endpoint sequences. They are necessary boundary
+patterns, with no assertion of realizability. Closing this origin
+requires a contradiction for every surviving possibility, or an
+argument that bypasses their enumeration.
+
+At start 44 the 32 fillings in \S10 answer an existence question
+about small patches. Each blocks its own continuation. Even for the
+same gap assignment another filling could avoid that obstruction.
+A sufficient next step would be a proof that every extension forces
+a forbidden chord or an unavoidable obstruction. The examples lack
+that universal quantifier. For other origins even the geometry of
+the relevant bank may differ.
+
+\subsection{Search limits (\textnormal{\scshape negative}, N01)}
+A historical comparison used a budget of 125000 candidates per
+branch, tested after each iteration. The eight origins with 61
+split into two endings gave nine runs for each setting. All reached
+the budget both with and without the double rule. These figures
+are a search record only. Neither exhaustion of the budget nor the
+depth of a partial solution estimates the proportion of tilings
+eliminated. The area filter also leaves all the assignments of
+\S10.3. A fractional isolated area can disprove a completion, while
+integrality alone cannot construct one.
+
+\subsection{Two open structural problems}
+\textsc{Open} (N02). Can the required orientations be bounded
+effectively before searching? Connectivity yields a finite bound
+for a fixed number of tiles, but even a path of hundreds of
+successive changes gives an impractical range. A small experimental
+band does not establish such a bound.
+
+\textsc{Open} (R10). Can one remove the pairing hypothesis in
+$f<k<e+f$? For applications to larger targets one would also need
+a way to recognize a complete similar subtriangle separated along
+all three sides. A theorem allowing such a grid to be contracted
+and then expanded without changing the boundary conditions would
+connect local rigidity to decompositions of larger targets. A
+collection of parallel edges need not enclose such a grid.
+
+\clearpage
+\section{Use of AI tools}
+J.J.Tébar directed and reviewed the project.
+ChatGPT and Codex assisted with mathematical arguments, programming,
+verification and drafting. Claude, another AI system, carried out
+additional audits and implemented selected computations independently.
+Appendix D separates those implementations from reading and rerunning
+existing code. These reviews do not constitute expert human peer
+review.
+
+The review of the clean draft 4 archive included \S6, Theorem 4.5,
+the incidence model and direct tests on four larger tilings.
+Appendix D records what was and was not checked. The first
+priority for expert review is Lemma 6.1 and Proposition 6.2.
+They supply the geometric alternatives used before any trapezoid
+certificate. The five-class exclusion D04 is independent of them.
+
+\paragraph{Scope of formal checking.}
+The accompanying Lean project covers the short-length lemma and
+specific arithmetic implications. A separate core Lean file checks
+five numerical steps of \S\S5 and 7. The extraction of the grids,
+the sector arguments, the full rigidity theorems and the geometric
+soundness of the certificate checkers have not been formalized.
+These checks do not discharge the geometric obligations.
+A second algorithm in this release rebuilds unit propagation from
+unordered support sets. Both implementations come from the same
+project. No independent group has reimplemented the full proof chain.
+
+\paragraph{A second replay of the propositional steps.}
+For each lemma, discard the order of its cited clauses. Assign its
+literals false. Maintain the residual clauses on these references
+only, deleting satisfied clauses and crossing out false literals.
+Process any available unit until an empty clause appears. If the
+queue empties without conflict, reject. Each unit is forced by the
+previous assignments, so reaching a conflict proves the lemma.
+The script \texttt{recover\_rup.py} repeats this for 48732 steps
+in 184 files. In the review build 47645 hint lists changed.
+The original ordered checker accepted every regenerated trace.
+The second replay still uses the supplied lemmas and supports.
+
+\paragraph{How to audit an exclusion.}
+Read the geometric input in the claim register first. For example,
+D08 assumes a specific class set, a selected frame and a base
+origin. Reconstruct the allowed starts and successor conditions
+before inspecting the clauses. Then check the geometric disjunctions
+and only afterwards the propositional trace. This separates mistakes
+in selecting a branch from mistakes in proving it impossible.
+Finally verify coverage of reflected sets and all relevant endings.
+A valid contradiction in one frame need not apply to a different
+selection of the block.

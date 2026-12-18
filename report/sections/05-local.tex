@@ -1,0 +1,269 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakFive}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={Local boundary constraints and their limits (Section 5)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakFive}{\clearpage}
+  \begin{document}
+  \setcounter{section}{4}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 5
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{Local boundary constraints and their limits}\label{sec:local}
+
+\subsection{Sector tests at two kinds of vertex}
+Use $a=4,b=15,c=16$. On a boundary ray read a tile edge away
+from the vertex. Its starting angle is the angle of that tile at the
+nearer endpoint. A step is \emph{regular} if this angle is $\alpha$.
+We assume a convex target. Agreement with a sector of radius $r$
+means equality of the two regions inside the open disk of radius $r$
+about the vertex. Side lengths alone need not ensure this agreement.
+
+\begin{proposition}[Apex, \textnormal{\scshape certified}, L01--L02]
+At a $3\alpha$ vertex, sector agreement to radius 84 forces the
+first four steps on each ray to be regular. With radius 116, regularity
+continues up to and including the first time either length $b$ or
+length $c$ has occurred four times on that ray.
+\end{proposition}
+\begin{proof}
+The only decomposition at the apex is into three $\alpha$'s by
+the angle relation of \S4. Suppose the previous steps comprise $i$
+regular $b$'s and $j$ regular $c$'s. With both counts at most three,
+the positive starting distances $15i+16j$ are
+\[
+ 15,16,\quad30,31,32,\quad45,46,47,48,\quad
+ 61,62,63,\quad77,78,93.
+\]
+At each distance the forbidden starts are either orientation of $a$,
+$b$ at $\gamma$, and $c$ at $\beta$. A single trace covers both
+orientations of $a$. The first twelve distances have three traces
+each in \texttt{apex.py}, within radius 84. The last three have nine
+traces in \texttt{mixed.py}, within 116. The first nine distances
+suffice for four steps. Induction now gives both conclusions, with
+at most seven steps ending no farther than 109 in the second case.
+The additional trace for $b$ at $\gamma$ at 60 is separate.
+\end{proof}
+
+\begin{proposition}[Corner, \textnormal{\scshape certified}, L03]
+At a $\beta$ vertex with sector agreement to 69, neither ray has
+a step starting at $\gamma$ at distance $t\le50$.
+\end{proposition}
+\begin{proof}
+Take the first such step. Before it every $a$ or $b$ ends at
+$\gamma$, so two obtuse angles would meet unless the preceding
+edge were $c$. No $b$ starts at zero. At $4,8,12$ the six short
+sector tests of \S6.3 exclude $b,c$ starting at $\alpha$.
+Thus $t-16=4m+15j$, where a $c$ counts as four units of 4 and
+$j>0$ requires $m\ge4$. For $t\le50$ this leaves
+\[
+             16,20,24,28,32,36,40,44,47,48 .
+\]
+The two starts at $\gamma$ have lengths $a,b$. The twenty traces
+in \texttt{corner.py} exclude them.
+\end{proof}
+
+\breakFive
+\paragraph{Longer prefixes (\textnormal{\scshape certified}, L06).}
+With sector agreement to 98 the first such start up to 79 can
+only occur at $64,68,72,76$. The same enumeration leaves seventeen
+other distances above 50, namely
+\[
+ 51,52,55,56,59,60,62,63,66,67,70,71,74,75,77,78,79 .
+\]
+The 34 traces in \texttt{later\_corner.py} exclude both starts.
+The \texttt{eg} files at $51,52,55,59$ allow earlier starts.
+The \texttt{pg} files use first occurrence. For a partition vertex
+$x<t$, the last $c$ implies $t-16-x\in\langle4,15\rangle$, and
+either $4\mid x$ or $x-16\in\langle4,15\rangle$ by the rule for
+the first $b$. Here the brackets denote nonnegative integer sums.
+There is no earlier $\gamma$ start and no $\alpha$ start before 16.
+
+\paragraph{Why these checks are local.}
+In each trace every vertex of every named tile is checked against
+the strict squared radius bound. Consequently the only possible
+polygon corner at an incidence under examination is the sector vertex.
+Convexity puts the entire polygon in the infinite sector. A tile
+vertex on a supporting ray must be a subdivision point, since a
+tile edge passing through it would fill the available half-disk.
+Distances on a ray between known subdivision points are sums of
+complete edges. These necessary conditions hold even for an alternative
+whose other vertices leave the disk. Alternatives are never discarded
+merely for leaving it. The incidence and unit propagation checks of
+\S11 thus apply in the finite polygon. Reflection gives the other ray.
+In $T_3$ the altitudes to the opposite sides exceed the respective
+radii, as follows directly from \S3.
+
+\subsection{Propagation at a boundary joint}
+
+\begin{lemma}[Transition, \textnormal{\scshape proved}, L04]
+Let a boundary edge $PQ$ of length 16 follow an edge ending with
+$\gamma$ at $P$, and let $Q$ be internal to that side. Write $R$
+for the third tile vertex. Across $QR$ lies the half-turn image
+of $PQR$ about the midpoint of $QR$. The next boundary tile starts
+with the angle of $PQR$ at $P$.
+\end{lemma}
+\begin{proof}
+If the angle at $P$ is $\alpha$, the remaining gap is $\beta$.
+The opposite bank of $PR$ starts with 4 or 16 and cannot end
+at length 15. If it is $\beta$, the gap is $\alpha$ and the
+first opposite edge has length 15 or 16, longer than $PR=4$.
+Both gaps are indivisible. Thus an opposite edge passes through $R$
+and stops the other bank of $QR$ there. The boundary stops it at $Q$.
+Length 4 or 15 admits only one complete edge. At $R$ only
+$\pi-\gamma<\gamma$ is available, so the new edge has its $\gamma$
+at $Q$. This determines the partner and leaves the stated gap.
+\end{proof}
+
+\breakFive
+\paragraph{The selected face (\textnormal{\scshape conditional}, L07).}
+Use the eight origins of \S6. For $u\le61$ the prefix there ends
+in $a$ or $b$ with terminal $\gamma$. For $u=65,69,73,77$, the
+prefix contains three $b$'s and at most eight units of 4. A first
+$\gamma$ start at $64,68,72,76$ would leave a positive length
+less than 15 congruent to 1 modulo 4. Hence all $a,b$ end at
+$\gamma$. Two final $c$'s would exhaust all eight units, leaving
+an impossible initial $b$. A final single $c$ must follow $\gamma$.
+If it starts at $\beta$, the transition contradicts the initial
+$\alpha$ of the selected block. If it starts at $\alpha$, the
+partner puts a $b$ along the bank required to start with $a$ or $c$.
+Thus the preceding edge always ends at $\gamma$ and the remaining
+gap at $U$ is $\beta$. Along $-Z(1)$ the possibilities are the
+$c$ of $H_1$ and the $a$ of $K_1$.
+
+\begin{proposition}[Barrier, \textnormal{\scshape proved}, L05]
+At a $\beta$ corner suppose that four initial short edges are
+followed by a tile starting with $\alpha$ and that the other ray
+continues beyond distance 64. The ordinary order-four corner grid
+is forced. Across its side of length 60 only 4 and 16 occur.
+\end{proposition}
+\begin{proof}
+At distance 16 the last short edge ends at $\gamma$. The remaining
+$\beta$ places 4 or 16 on the bank opposite the last exposed 15.
+A partition of $15j$ for $j=1,2,3$ would use only 15's, so the
+bank must cross each of these levels as it becomes exposed.
+The short-row induction proved in \S6.4 (B11) therefore gives
+the grid. At the outer ray the bank must stop. In length 60 the
+number of 15's is a multiple of four and four would fill the bank,
+contrary to its first edge.
+\end{proof}
+
+\subsection{A rhombus of side 60}
+\paragraph{Counterexample (\textnormal{\scshape construction}, K01).}
+Use the oblique coordinates of \S3. In the ordinary grid of
+$\Delta_{32}$ with vertices $(0,0),(128,0),(128,480)$ take
+$[16,76]\times[0,60]$. Its upper left corner lies on the sloping
+side. It is tiled by $15$ columns and four rows of cells of steps
+$(4,0),(0,15)$ split along their positive diagonal. Replace them
+by four columns and fifteen rows with steps $(15,0),(0,4)$ and
+the same diagonal convention. Both diagonals used have length 16.
+The fifth base tile now starts at $\alpha$. The construction also
+fits in $T_8$ by doubling the original $T_4$ of \S5.5 and subdividing
+each tile into four. In both witnesses the corner grid survives,
+with partitions $4\cdot15$ and $15\cdot4$ on the two banks.
+
+\breakFive
+\subsection{Strips with zero to three base edges of length 15}
+\paragraph{Construction K02--K03 (\textnormal{\scshape construction}).}
+Here $(e,f)=(1,4)$ throughout. For $m\ge13$ write
+$47m=16+15q+16n$ with $q=m\bmod16$. Then
+$n=47\lfloor m/16\rfloor+2q-1\ge16$. At height coordinate 60
+the remaining upper triangle is $T_{m-1}$ translated by
+$O'=(16,60)$. Set
+\[
+ C=(16,0),\quad D=(16+15q,0),\quad L=D+(0,60),\quad S=D+(225,60),
+\]
+and $B=(47m,0)$, $B'=B+(-31,60)$. Fill the bottom strip from left
+to right as follows.
+\begin{enumerate}
+\item In $OCO'$ take the ordinary order-four grid.
+\item In $CDLO'$ use $q$ columns and fifteen rows of cells with
+steps $(15,0),(0,4)$ split as above. Omit this region when $q=0$.
+\item In $DLS$ use an order-fifteen grid. Its sides are $60,225,240$.
+\item In $DBB'S$ take the first sixteen rows of the order-$n$
+grid based at $D$ with steps $(16,0)$ and $(225,60)/16$.
+At row 16 the two ends are precisely $S$ and $B'$. Along $DS$
+the two banks have fifteen 16's and sixteen 15's.
+\end{enumerate}
+The regions share entire segments and the count is
+$16+30q+225+32n-256=47(2m-1)$. Iterate down to $T_{12}$, obtained
+by tripling $T_4$ and gridding each enlarged tile into nine.
+For $m=16j+q$, $j\ge1$ and $0\le q\le3$, the base word
+$a^4 b^q c^n$ has fifth tile starting at $\alpha$, even for $q=0$.
+The checker reconstructs $m=16,17,18,19$, with respectively
+$12032,13583,15228,16967$ tiles. These examples rule out a local
+requirement of four $b$'s.
+
+\paragraph{The crop (\textnormal{\scshape construction}, K04,
+and \textnormal{\scshape proved}, K05).}
+With the two left rays identified, exactly 381 whole tiles of $T_{19}$
+lie in $T_3$. They include the order-five grid at $U=(61,0)$.
+Its side from $U$ to $Q=U+5(225,60)/16$ ends on the right leg.
+On the other bank four complete 16's reach $J=(121,16)$.
+The remaining segment $JQ$ must be a sum of complete edges, since
+one bank stops at $J$ and the boundary stops it at $Q$. Its length
+11 is impossible. This obstruction applies to the specified crop.
+
+\breakFive
+\subsection{Sharpness at the apex}
+\paragraph{Two replacements (\textnormal{\scshape construction}, K06--K07).}
+We give coordinates for the usual triquadratic construction of
+Beeson with the lateral grid (see also Beeson and Ro\c{s}u, \S13).
+Here $e=1$, $f\ge2$, $a=f$, $c=f^2$, $b=c-1$. Use $z+z^{-1}=1/f$
+with positive imaginary part. The squared norm is $x^2+xy/f+y^2$.
+Put
+\[
+\begin{aligned}
+ O&=(0,0),& A&=(ac,bc),& B&=(a(3c-1),0),\\
+ C&=(ac,0),& E&=(2ac,0),& D&=(3ab+1/f,b),\\
+ Q&=(2ab+1/f,b).
+\end{aligned}
+\]
+The legs of $OAB$ have length $c^2$. We have $D=B+(A-B)/c$
+and $Q=D+E-B$. The points $O,C,E,B$ occur in this order.
+At height coordinate $b$, $Q$ lies between $AC$ and $D$.
+Joining $Q$ to $A,C,D,E$ partitions $ACB$. Direct substitution
+in the norm gives the following lengths from each listed origin.
+\begin{center}
+\begin{tabular}{lccc}
+Region & Origin & Adjacent lengths & Tiles\\ \hline
+$OCA$ & $O$ & $ac,c^2$ & $c^2$\\
+$CQA$ & $C$ & $ab,bc$ & $b^2$\\
+$DQA$ & $D$ & $ab,bc$ & $b^2$\\
+$EQC$ & $E$ & $a^2,ac$ & $a^2$\\
+$BEQD$ & $B$ & $ab,c$ & $2b$
+\end{tabular}
+\end{center}
+In the first four regions the third lengths are respectively
+$bc,b^2,b^2,ab$, so use ordinary grids. The parallelogram has
+$b$ cells of sides $a,c$ meeting at $\beta$ with short diagonal
+$b$. The total is $c^2+2b^2+a^2+2b=c(3c-1)$.
+
+In each of $OCA,DQA$ let the grid steps from its $\beta$ vertex
+have lengths $a$ horizontally and $c$ toward the apex. Write
+$n=c,b$ respectively for the two orders. The index rectangle
+\[
+             [0,f]\times[n-f-1,n-f]
+\]
+fits since $b\ge f+1$. Its sides have equal lengths $fa=c$.
+Reflect the $2f$ tiles inside it across the diagonal exchanging the
+two adjacent sides. The two replacements have disjoint interiors.
+On each leg precisely $f$ ordinary $c$ steps remain from the apex
+before the replaced interval, which now consists of $f$ short edges.
+For $f=4$ the two tilings have 752 tiles each and the modified one
+attains the bound of L01. For other $f$ this gives only an upper
+bound on a universal guarantee. The construction suite checks
+$f=2,\ldots,6$ by exact geometry, including interior disjointness.
+
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

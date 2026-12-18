@@ -1,0 +1,53 @@
+\section{A second structure on an admissible leg}\label{app:leg}
+This supplement uses the notation of \S6. Its count concerns existence
+on a leg whose identity and starting point can vary. The table of fixed
+placements in \S6.4 and the analysis of origin 61 use no part of this count.
+
+\begin{proposition}[A second structure, \textsc{proved}, B06]
+With the selected base grid present, at least one leg supplies at
+least sixteen other tiles. Their positions need not be determined
+by the base origin.
+\end{proposition}
+\begin{proof}
+At the apex the three $\alpha$ corners have incident lengths $b,c$.
+Call a leg admissible if its apex tile puts $b$ on the leg, or puts
+$c$ there and the middle tile puts $c$ opposite its interior $b$.
+If both legs failed, the middle tile would put $b$ on both its rays.
+
+On an admissible leg the proof of Lemma~6.1 still works.
+For a run starting at the apex with $\alpha$, admissibility gives the
+required opposite $c$ directly. View the leg as horizontal with the
+target above it. At a final corner the $\beta$ of the grid cannot fit
+into $3\alpha$ by independence. At a $\beta$ corner the diagonal
+would lie on the boundary, impossible during growth because its
+upper endpoint is crossed. Proposition~6.2 thus applies,
+with $n\le12$ and no assumption $n\le5$.
+
+For $H(4)$ take its sixteen tiles. Otherwise we have $r(2s-r)$ row
+tiles and at least four upper tiles with $b$ on the top line, since
+its partition starts with $b$ and ends at $R$. These are distinct
+and $s\ge r+4$. This suffices for $r\ge2$ or $s\ge7$. If $r=1,s=5$,
+the upper length 64 is four $b$'s and one $a$. The witness begins
+with $\alpha$ and ends with $\gamma$, forcing each succeeding edge
+to end with $\gamma$. At each of the first three upper joints the
+remaining $\alpha$ or $\beta$ takes one more tile. These tiles meet
+the line at just one point each. This gives $9+4+3=16$. If $r=1,s=6$,
+the first upper joint alone suffices, even if the second edge is $c$,
+giving $11+4+1=16$.
+
+To check distinctness from the base, index lines by $z^{k-3}$ up
+to sign. The legs have indices 0 and 6. The base grid has indices
+$0,1,3$ for $a,b,c$, respectively. The leg rows have $c$ parallel to
+the leg and the selected upper tiles have $b$ parallel to it, both
+impossible in the base grid. For the extra joint tiles compare
+perpendicular heights. The base grid lies below
+$60\sin\alpha=60\sqrt{63}/32<15$. Advancing towards the apex, each
+selected joint has height at least
+$15\sin\beta+15\sin(\beta-\alpha)>15$ by the first upper step and
+the oblique offset. Here $\sin\beta=15\sqrt{63}/128>0.9$ and
+$\pi/6<\beta-\alpha<\pi/2$. Advancing away from the apex, the
+origin is at least $16s\ge80$ from the lower corner. The selected
+joints advance along the leg by at most 45 when $s=5$, or $16+15$
+when $s=6$, besides an offset of length 15. Their height is at least
+$35\sin\beta-15>15$. This proves the claimed separation.
+\end{proof}

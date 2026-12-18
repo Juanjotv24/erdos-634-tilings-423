@@ -1,0 +1,13 @@
+/generated/
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log
+*.toc
+*.exe
+/review.pdf
+/report/review.pdf
+/main.pdf
+/report/main.pdf
+/lean/.lake/

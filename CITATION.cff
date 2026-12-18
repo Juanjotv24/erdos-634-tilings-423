@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the review draft by author, title, version and claim IDs used."
+title: "On tiling the (141,192,192) triangle with 423 copies of the (4,15,16) triangle: partial results related to Erdős Problem #634"
+type: software
+authors:
+  - family-names: "Tébar"
+    given-names: "J.J."
+repository-code: "https://github.com/Juanjotv24/erdos-634-tilings-423"
+url: "https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.5.0-review"
+date-released: 2026-12-18
+version: "0.5.0-review"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - triangle tilings
+  - combinatorial geometry
+  - proof certificates

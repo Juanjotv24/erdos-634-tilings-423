@@ -1,0 +1,372 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakEight}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={Origin 61 and the point at distance 60 (Section 8)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakEight}{\clearpage}
+  \begin{document}
+  \setcounter{section}{7}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 8
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{Origin 61 and the point at distance 60}\label{sec:origin-61}
+
+Fix the selected block of \S6 at $u=61$. We will separate two questions.
+Can the subdivision opposite its long sloping side end at the top
+vertex? If an edge passes that vertex, does the choice of the last
+base edges matter? We prove that in the latter case the two choices
+give the same problem on a quadrilateral of area 398 in tile units.
+For an endpoint we obtain only a one-way reduction.
+
+\subsection{The opposite bank at distance 60}
+Use coordinates $(x,y)=x+yz$ with $z=(1+i\sqrt{63})/8$, so
+$\|(x,y)\|^2=x^2+xy/4+y^2$. The corners are $O=(0,0)$,
+$B=(141,0)$ and $A=(48,180)$. The following three vectors have lengths
+$c=16$, $b=15$ and $a=4$, respectively.
+\[
+ E=(16,0),\qquad F=(225/16,15/4),\qquad G=F-E.
+\]
+Put
+\[
+ \begin{aligned}
+ U&=(61,0), &V&=U+4E=(125,0),& B&=V+E,\\
+ P&=U+4F=V+4G, &R&=P+E=B+4G,& Q&=P+F=B+5G.
+ \end{aligned}
+\]
+The right leg has direction $G$. In particular $R,Q$ lie on it.
+The grid $H(4)$ fills $UVP$. Our \emph{bank} consists of the tile
+edges covering $UP$ on the side opposite the grid, read from $U$.
+We measure lengths along its supporting line, so $P$ has coordinate 60
+and $Q$ has coordinate 75. At a generic point the grid occupies one
+half-disk, forcing a collinear edge on the other side. Finiteness gives
+coverage up to both ends. Two edges on the same bank have disjoint
+relative interiors. The base prevents extension backwards at $U$.
+
+\begin{center}
+\begin{tikzpicture}[x=.139cm,y=.139cm,font=\small]
+ \coordinate (U) at (0,0); \coordinate (V) at (64,0);
+ \coordinate (B) at (80,0); \coordinate (P) at (58.125,14.88235);
+ \coordinate (R) at (74.125,14.88235); \coordinate (Q) at (72.65625,18.60294);
+ \fill[teal!11] (U)--(V)--(P)--cycle;
+ \fill[orange!17] (V)--(B)--(R)--(P)--cycle;
+ \fill[blue!12] (P)--(Q)--(R)--cycle;
+ \draw[teal!55!black] (U)--(V)--(P)--cycle;
+ \draw[thick] (-4,0)--(B)--(Q)--(70.45,24.18);
+ \draw[very thick,teal!65!black] (U)--(P);
+ \draw[dashed,thick] (P)--(Q)--(R)--(P);
+ \node[below] at (U) {$U$}; \node[below] at (V) {$V$};
+ \node[below] at (B) {$B$}; \node[above left] at (P) {$P$};
+ \node[above right] at (Q) {$Q$}; \node[right] at (R) {$R$};
+ \node at (43,5) {$H(4)$}; \node at (69,7) {$8$};
+ \path (U)--(P) node[midway,above,sloped] {opposite bank};
+\end{tikzpicture}
+
+{\small The right end of the base in Euclidean coordinates. A crossing
+forces the dashed cap $PQR$. The shaded rhombus has area eight tiles.}
+\end{center}
+
+By \S6.4 the base word through $V$ is $a^4 b^3 c^4$. Its last $b$
+ends at $U$ with $\gamma$. The block begins with $\alpha$ there.
+The remaining angle $\pi-\gamma-\alpha=\beta$ puts $a$ or $c$ first
+on the bank. From $V$ to $B$ we have either $a^4$ (ending 61a)
+or $c$ (ending 61c). The angle at $V$ of the next base tile is
+$\gamma$ in 61a and $\alpha$ in 61c, by reading from the right corner.
+We use $\gamma=2\alpha+\beta$ and rational independence of
+$\alpha,\beta$ throughout.
+\breakEight
+\begin{lemma}[Passage through 60, \textsc{proved}, O01--O02]\label{lem:pass60}
+If the bank has an endpoint at $P$, all its edges up to $P$ have
+length 4 or 16. If $P$ lies inside a bank edge, the triangle $PQR$
+is a tile. The bank then runs to $Q$ with a unique edge of length 15,
+starting at distance $t\in\{4,8,\ldots,56\}$ from $U$.
+\end{lemma}
+\begin{proof}
+With an endpoint, the number of $b$-edges in length 60 is divisible
+by four. Four would leave no room for the first edge, proving the
+first assertion.
+
+Suppose now that an edge crosses $P$. It occupies the exterior
+half-disk along $UP$. The grid contributes $\gamma$ at $P$, leaving
+$\alpha+\beta$ between $PV$ and $PQ$. On its free side the segment
+$PV$ is stopped at $P$ by the transversal edge and at $V$ by the
+base. Its length 16 is partitioned into four $a$'s or one $c$.
+An $a$ at $P$ starts with $\beta$ since $\gamma>\alpha+\beta$.
+
+Suppose instead a $c$ on $PV$ starts with $\alpha$ at $P$. Its third
+vertex $W$ satisfies $PW=15$ and $VW=4$. It uses $\beta$ at $V$.
+The block already contributes $\beta$ there. After the next base
+tile is counted, the space available opposite the block at $V$ is
+$\pi-\beta-\gamma=\alpha$ in 61a or $\pi-\beta-\alpha=\gamma$
+in 61c. The former cannot contain $\beta$. In the latter the remaining
+$2\alpha$ requires two $\alpha$ corners. The one touching $VW$
+extends along that ray at least 15, past $W$.
+
+At $P$ the remaining angle between $PW$ and $PQ$ is $\beta$.
+Since the boundary is only 15 away along $PQ$, this corner puts
+length 4 on $PQ$ and length 16 on $PW$, again passing $W$.
+This would make two nonparallel edges meet in both relative interiors.
+Their interior half-disks would overlap.
+
+Thus the corner opposite the block along $PV$ is always $\beta$ at $P$.
+Its second ray is $PR$, since $\angle VPR=\beta$. The angle remaining
+between $PR$ and $PQ$ is $\alpha$. Of the lengths 15 and 16 only 15
+fits along $PQ$. This forces precisely $PQR$. Its side $PQ$ continues
+$UP$ and the boundary at $Q$ stops the opposite bank.
+
+In length 75 the number of $b$-edges is $1\bmod 4$. Five are impossible
+by the first edge. The unique $b$ starts at a positive multiple of
+four at most 60. A start at 60 would give an endpoint at $P$.
+\end{proof}
+
+\subsection{What normalization implies}
+Write $V_j=V+jG$ and $B_j=B+jG$. The quadrilateral $VBRP$ is a
+rhombus with side 16. In a crossing, its perimeter consists of $VP$
+from the block, $PR$ from the forced tile, and two boundary segments.
+No tile interior meets this perimeter. Any tile with interior in the
+rhombus lies wholly in it, since its interior is connected. This is
+what allows replacement without any matching of subdivisions at the
+seam.
+\breakEight
+\begin{proposition}[Normalization, \textsc{proved}, O03--O04]\label{prop:normal61}
+Every crossing can be normalized to an ordinary $H(5)$ on $UBQ$
+without changing the opposite bank. Given this grid and the initial
+bank condition, the bank crosses $P$ if and only if $t<60$.
+\end{proposition}
+\begin{proof}
+Divide the rhombus into the four parallelograms
+$V_jB_jB_{j+1}V_{j+1}$ for $0\le j<4$. Split each along
+$V_jB_{j+1}$, whose vector is $E+G=F$. These eight tiles, the
+sixteen of $H(4)$ and $PQR$ are the ordinary order-five grid.
+Conversely, given that grid, the full bank has length 75 and begins
+with $a$ or $c$. The preceding count gives exactly one $b$. If $t<60$,
+all partition points before it are below 60 and all points after it
+are $3\bmod 4$. Hence none is 60. If $t=60$ the $b$ starts at $P$.
+\end{proof}
+The implication from the mere presence of $H(5)$ to a crossing would
+need a further exclusion of $t=60$. For instance, three 16's and
+three 4's followed by 15 give a length partition with this endpoint.
+This observation alone supplies no tiling.
+
+\subsection{Changing the right end of the base}
+\begin{proposition}[Crossing equivalence, \textsc{proved}, O05]
+For each prescribed crossing bank, existence with ending 61a is
+equivalent to existence with ending 61c.
+\end{proposition}
+\begin{proof}
+The filling above has ending 61c. For 61a use $h=(4,0)$ and $K=4G$.
+For $i=0,1,2,3$ place the parallelogram of steps $h,K$ at $V+ih$
+and split it along $h+K$, of length 15. These also fill the rhombus
+with eight tiles. The two replacements have identical exterior
+and preserve even the ordered bank with its angles. Thus the same
+quadrilateral $OUQA$ remains, with area $423-25=398$ tiles. Conversely
+a tiling of it respecting the initial base word and angles and prescribed
+crossing bank glues to either filling of $UBQ$. This concerns existence
+with the indicated block. A selection algorithm may subsequently
+choose another block.
+\end{proof}
+
+\paragraph{Endpoints from 61a to 61c (\textnormal{\scshape conditional}, O06).}
+In 61a the corner row and its three internal gap tiles already give
+seven of the eight tiles of the second filling. The fourth-joint
+certificate B07 supplies $\{V,P,P+h\}$. This completes the rhombus,
+even without $PQR$. Replacing its interior by the first filling preserves
+the entire opposite bank up to $P$ and hence its endpoint there.
+The certificate is needed for this argument, whereas the crossing
+equivalence above uses only the local hypotheses of Lemma~\ref{lem:pass60}.
+\breakEight
+\paragraph{The reverse procedure (\textnormal{\scshape proved} reduction O13, O07 \textnormal{\scshape open}).}
+Start in 61c. Work upwards between $VP$ and the right leg. Suppose
+$j<4$ whole layers of the 61c filling have been obtained. The segment
+$V_jB_j$ has a floor of tiles or is the base. Its upper partition
+cannot extend through $B_j$ by the boundary or through $V_j$ because
+it would enter the grid on the other side of $VP$. Its length 16
+allows one $c$ or four $a$'s. The sector at $B_j$ is $\beta$.
+
+\emph{One $c$.} The first triangle is $V_jB_jB_{j+1}$. Its diagonal
+$V_jB_{j+1}$ of length 15 is stopped at the upper end by the boundary
+and at the lower end by the floor or base. The opposite side must
+be one $b$. At $B_{j+1}$ the first tile uses $\gamma$, so that $b$
+must start there with $\alpha$. This gives the other half
+$V_jV_{j+1}B_{j+1}$. In 61c at least the first layer has this form.
+
+\emph{Four $a$'s.} Read from $B_j$. They start with $\beta$ and end
+with $\gamma$ in succession. At each internal joint the ordinary
+gap tile is forced. Here the floor replaces the base in the short-row
+argument of \S6.4. Indeed a first swap at index $i\le3$ starts a
+16 opposite a chain of 15's. No length $15s$ for $1\le s\le i$
+can then end on that bank. The successive short rows run to the
+actual right leg, forcing an endpoint at $15i$, a contradiction.
+The four tiles and three gaps leave an $\alpha$ sector at $V_j$
+between $G$ and $h+4G$.
+
+If the edge along $G$ has length 16, an entire translated 61a rhombus
+has been filled. Reorder the resulting parallelogram by placing this
+rhombus first and the $j$ complete layers above it. This preserves
+the exterior and the bank of $UP$. If four single-$c$ layers were
+obtained instead, exchange their rhombus directly.
+
+The remaining alternative puts length 15 along $G$. The tile has vertices
+\[
+ V_j,\qquad V_j+\tfrac{15}{4}G,\qquad V_j+(-4,16).
+\]
+Here $j=1,2,3$ since the first layer in 61c is known. Its edge passes
+$P$ by $4j-1=3,7,11$ respectively. A crossing of the other bank
+through $P$ would intersect that edge transversally. These are three
+possible exceptions to this procedure in the endpoint case.
+We have neither realized them nor ruled out other ways to reverse
+the replacement.
+
+\subsection{Chords in all three directions}
+A \emph{full chord} here joins the other two sides, is parallel to one
+side of the target and has its relative interior in the target interior.
+We require every point of the chord to lie on tile boundaries.
+A line segment that stops short of a side gives no such inference.
+
+\breakEight
+\begin{lemma}[Small scales, \textsc{proved}, O08]\label{lem:smallT}
+Neither $T_1(1,4)$ nor $T_2(1,4)$ admits a tiling by $(4,15,16)$.
+\end{lemma}
+\begin{proof}
+Use the stopped-run argument of \S6.1, which uses only the tile angles
+and the two $\beta$ corners on the base. At least one $c$ is necessary
+by counting obtuse ends. At base length 47 there are at most two $c$'s.
+At length 94 the number of $b$'s is $2\bmod 4$ and at most six,
+so it is two or six. Six would leave only 4. Two leave
+64, so four consecutive $c$'s would leave only $b$'s outside the run.
+At least one base corner would touch a $b$, impossible at $\beta$.
+Thus the selected run in either triangle has length $n\le3$.
+
+Starting from $H(1)$, each grid of width $w\le n$ forces the opposite
+bank to pass the end $P$ of $15w$ since it starts with 4 or 16. If $P$ lay
+on the boundary, that bank would have to end there, giving the same
+impossible partition of $15w$. The stopped diagonal of length $4w$ then forces another base $c$, as in
+\S6.1. If a swap intervenes, its trapezoid has $1\le r<s\le n$
+and $1\le d\le s-r\le2$. A partition of $16d$ cannot start with 15,
+so the upper edge again passes the end. The same diagonal argument
+with $4r$ forces a further $c$. Either step increases the width
+without allowing it to exceed $n$. This contradiction uses no
+certificate for the length-141 base.
+\end{proof}
+
+\paragraph{Comparison.}
+In \href{https://arxiv.org/pdf/2607.23453v4\#page=33}{Beeson and
+Ro\c{s}u, v4, Lemma~35 and Theorem~37}, the isosceles-$\beta$ sides
+are $X=jk^3$ and $Y=jm(3k^2-m^2)$. Putting $(m,k)=(1,4)$ gives
+$(X,Y)=(64j,47j)$, so their $j$ equals our scale. Irrationality of
+$\alpha/\pi$ holds by \S4.1. Their theorem already excludes $j=1$.
+For $j=2$, \href{https://arxiv.org/pdf/1206.2229v6\#page=75}{Beeson,
+v6, Table~4 and footnote~6} reports Bonfioli's exclusion at 188.
+We supply the geometric argument here to identify the prerequisites
+of the chord test. These are prior exclusions.
+
+\begin{proposition}[Three chord directions, \textsc{proved}, O09]
+No full chord as defined above exists in a tiling of $T_3(1,4)$.
+\end{proposition}
+\begin{proof}
+The isolated triangle at the common vertex of the two cut sides is
+similar to the target. No tile interior crosses the chord. The triangle
+is therefore a union of whole tiles. Its three sides are partitioned
+into whole edges of these tiles by convexity, even if an edge on the
+other bank passes a junction. Let $L$ be its equal side length and
+$D$ its base length.
+\[
+\begin{array}{c|c|c|c}
+\text{parallel to}&\text{isolated vertex}&\text{chord length}
+ &\text{other two lengths}\\ \hline
+ OB&A&D& L,L\\
+ OA&B&L&D,L\\
+ AB&O&L&D,L
+\end{array}
+\]
+In each case $L,D$ are integers with $D=47L/64$. Since
+$\gcd(47,64)=1$, we have $L=64j$. The strict bounds $0<L<192$
+give $j=1,2$, both excluded by Lemma~\ref{lem:smallT}.
+\end{proof}
+
+\breakEight
+\paragraph{Six local patches (\textnormal{\scshape construction}, O10).}
+There are two examples for each line of the table, one for each
+ending. Distances along the right leg are measured from $B$.
+The coordinates below use the oblique basis of \S8.1.
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Case & Bank lengths from $U$ & Tiles per patch & Right leg covered\\ \hline
+Endpoint & $16,16,16,4,4,4$ &235&64\\
+$t=20$ & $16,4,15,16,16,4,4$ &110&35\\
+$t=24$ & $16,4,4,15,16,16,4$ &104&35\\ \hline
+\end{tabular}
+\end{center}
+
+The endpoints cover the trapezoid with corners
+$O,B,(110,60),(16,60)$. Its area in tile units is $423-188=235$.
+The crossing patches cover the intersection of the target with
+$y\le19$. The lowest free interior boundary levels are $319/16$
+and $311/16$, respectively, both above $19$. These levels are
+obtained by subdividing all collinear edges at their endpoints
+and cancelling opposing intervals. Together with coverage along
+the base and connectedness of the lower region this verifies the
+claimed coverage. The checks also test the side lengths, inclusion
+and disjointness of interiors.
+
+\paragraph{Why all six fail (\textnormal{\scshape certified}, O11).}
+In the two endpoint examples the top of the trapezoid is the forbidden
+full chord $y=60$, leaving exactly $T_2$. In each crossing example
+three specified tiles suffice. The following indices start at zero
+in the witness order and are the same for the two endings.
+\[
+\begin{array}{c|c|c|c}
+t&\text{tile indices}&p&\text{line direction}\\ \hline
+20&54,58,59&(303/4,21)&z^{-1}\\
+24&59,61,62&(159/2,22)&z^{-1}
+\end{array}
+\]
+Orient each tile counterclockwise. At $p$ there is an outgoing edge
+on that line. Subdivision and cancellation of oriented interior edges
+require an incoming edge in the same line direction. An edge passing
+through $p$ has zero net incidence. For an incoming edge there are
+three choices of length, two senses on the line and two assignments
+of the remaining lengths to its endpoints. The third vertex is then
+unique on the side required by the orientation. For each of these
+twelve candidates the exact separation test detects interior overlap
+with one of the three named tiles. No restriction on direction indices
+enters this test.
+
+\paragraph{A direct check of both senses (\textnormal{\scshape proved}, O12).}
+Call the three tiles in table order $D_1,D_2,D_3$ and put
+$v=z^{-1}=(1/4,-1)$. In each witness $D_3$ has directed edge
+$p\to p+16v$. The following data suffice to check the obstruction
+by hand. All determinants use the oblique coordinates.
+\begin{itemize}
+\item $D_1$ has vertex $p+v$. For its other vertices $w$ the values
+$\det(v,w-p)$ are $-16,-15$ at $t=20$ and $-4,-4$ at $t=24$.
+\item The point $q=p-v/2$ lies strictly inside $D_2$. For the three
+counterclockwise edges $x\to y$ of $D_2$, the values
+$\det(y-x,q-x)$ are $2,225/4,7/4$ in cyclic order in both cases.
+\end{itemize}
+An edge arriving from $p-\ell v$ would pass through $q$ because
+$\ell\ge4$. An edge arriving from $p+\ell v$ would contain $p+v$
+in its relative interior. Its tile would occupy a half-disk there
+on the side $\det(v,w-p)<0$, overlapping $D_1$. Thus neither sense
+can supply the required incidence.
+
+\paragraph{Scope.}
+The witnesses and finite checks belong to the \texttt{origin-61}
+evidence group. These contradictions exclude the six particular
+patches. They do not force the horizontal chord in another endpoint
+filling or the three incompatible tiles in another crossing filling.
+Both cases of the origin remain \textsc{open}.
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

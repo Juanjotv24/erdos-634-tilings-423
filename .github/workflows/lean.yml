@@ -1,0 +1,17 @@
+name: Lean arithmetic
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: 'true'
+          use-mathlib-cache: 'true'
+      - name: Check all fifteen axiom reports
+        run: python3 -I -S code/lean/audit.py

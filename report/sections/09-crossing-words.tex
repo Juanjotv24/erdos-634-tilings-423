@@ -1,0 +1,234 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakNine}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={Ordered bank words at origin 61 (Section 9)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakNine}{\clearpage}
+  \begin{document}
+  \setcounter{section}{8}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 9
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{Ordered bank words at origin 61}\label{sec:words}
+
+Assume the geometry of origin 61 from \S\S6 and 8. We reduce a
+continuous placement question to a list of words on one specified
+bank. Different interior fillings can induce the same word. A
+contradiction for a word eliminates all such fillings, whereas a
+contradiction for one extension of a word may leave the word itself
+untouched.
+
+\subsection{The alphabet and the initial list}
+In the oblique coordinates of \S8 let
+\[
+ L(s)=(61+15s/16,s/4),\qquad U=L(0),\quad P=L(60),\quad Q=L(75).
+\]
+The parameter is Euclidean distance along the bank. Read from $U$,
+with the tiles on the left of the directed line. A letter records
+the length and the initial angle. The final angle then follows,
+and the endpoints and the hand determine a unique tile.
+
+\begin{center}
+\begin{tabular}{c|ccc@{\qquad}c|ccc}
+Letter & Length & Start & End & Letter & Length & Start & End\\ \hline
+\texttt{a}&4&$\beta$&$\gamma$ &\texttt{x}&4&$\gamma$&$\beta$\\
+\texttt{b}&15&$\alpha$&$\gamma$ &\texttt{y}&15&$\gamma$&$\alpha$\\
+\texttt{c}&16&$\alpha$&$\beta$ &\texttt{C}&16&$\beta$&$\alpha$
+\end{tabular}
+\end{center}
+These letters are case sensitive. In particular \texttt{c} and
+\texttt{C} have the same length and place different tiles.
+
+\paragraph{Necessary filters.}
+The first angle is $\beta$, so the first letter is \texttt{a} or
+\texttt{C}. On the same side of a straight segment two obtuse
+angles cannot meet. Thus neither \texttt{a} nor \texttt{b} can be
+followed by \texttt{x} or \texttt{y}. For an endpoint the length
+is 60 and no edge has length 15. For a crossing the length is 75
+with one 15 beginning at $t\in\{4,8,\ldots,56\}$. At $Q$ the cap
+$PQR$ already occupies $\gamma$, leaving less than $\gamma$, so
+the crossing word cannot end with \texttt{a} or \texttt{b}. We
+make no such final restriction at $P$ for an endpoint.
+
+\paragraph{Enumeration (\textnormal{\scshape certified}, W01).}
+One routine appends a letter, tracking the previous end angle,
+remaining length and remaining number of 15's. A second routine
+prepends either orientation of each allowed length to recursively
+generated suffixes and applies the endpoint conditions. Deleting the
+last or first letter, respectively, gives completeness by induction
+on the remaining length. The two sets agree word for word. There
+are 6,081 crossing words and 1,673 endpoint words. They are initial
+candidates, with no assertion of geometric realizability.
+\breakNine
+\subsection{Exclusions by incidence and the first tile}
+\paragraph{Seeds.}
+The left corner grid, three base tiles of length 15 and the selected
+block contribute $16+3+16=35$ tiles. In a crossing we choose the 61a
+rhombus by the equivalence in \S8.3 and add $PQR$, giving 44 fixed
+tiles before the bank word. For an endpoint we use 43 in 61a,
+including the eighth rhombus tile from B07, and 36 in 61c, where
+only the single right base tile is added. Every test adds the tiles
+specified by its word. The incidence proofs in \S11 do not bound
+the number of orientation classes.
+
+\paragraph{Crossings (\textnormal{\scshape certified}, W02--W03).}
+The tree pass excludes 5,934 words. The second pass uses previously
+verified contradictions within each proof to exclude 44 more. The
+middle two numerical columns count exclusions, not cumulative totals.
+
+\begin{center}
+\begin{tabular}{r|rrrr}
+$t$ & Initial & By trees & By rules & Remaining\\ \hline
+4  &526&520&6&0\\
+8  &292&288&4&0\\
+12 &166&165&1&0\\
+16 &405&384&4&17\\
+20 &621&605&0&16\\
+24 &595&581&0&14\\
+28 &483&472&0&11\\
+32 &455&446&4&5\\
+36 &567&558&6&3\\
+40 &647&639&6&2\\
+44 &555&550&4&1\\
+48 &131&123&5&3\\
+52 &229&215&2&12\\
+56 &409&388&2&19\\ \hline
+Total &6,081&5,934&44&103
+\end{tabular}
+\end{center}
+
+In particular the first three starts disappear. At $t=12$ the
+last word excluded is \texttt{aaabccc}. A fragment of its proof
+is given in \S11.2. The 103 remaining words give 77 distinct length
+sequences. Every remaining word starts with \texttt{C}. Consequently
+the following tile is forced in every crossing, in either ending, namely
+\[
+                  \{(61,0),(76,4),(61,4)\}.
+\]
+Indeed its first edge runs from $L(0)$ to $L(16)$, and the vertex
+$(61,4)$ lies on the required side and gives initial angle $\beta$.
+The claim is special to crossings.
+\breakNine
+\subsection{Rhombus exchange}
+Let $d=(15,4)$, $h_+=(0,16)$ and $h_-=(-705/64,209/16)$.
+For $p=L(s)$ and either $h$ let $R(p,h)$ have successive vertices
+$p,p+d,p+d+h,p+h$. Its proposed bank interval has length 16.
+
+\begin{lemma}[Exchange, \textsc{proved}]\label{lem:bank-exchange}
+Suppose $R(p,h)$ lies inside the target and its entire perimeter
+is covered by tile boundaries. Its interior can be retiled by eight
+tiles, choosing either of the following subdivisions on the bank.
+\[
+ \begin{array}{c|c|c}
+ h&\text{one step}&\text{four steps}\\ \hline
+ h_+ &\texttt{C}&\texttt{aaaa}\\
+ h_- &\texttt{c}&\texttt{xxxx}
+ \end{array}
+\]
+The exterior is unchanged. For an application to a prescribed seed,
+one must also check that the replacement preserves the required tiles
+and bank conditions.
+\end{lemma}
+\begin{proof}
+Both side vectors have length 16 and $[d,h]=240$. The perimeter
+condition implies that the rhombus is a union of whole tiles by
+connectedness of each tile interior. Use four parallelograms of steps
+$d,h/4$ or four of steps $d/4,h$. In each small parallelogram with
+steps $u,v$, use the difference diagonal $v-u$ for $h_+$ and the
+sum diagonal $u+v$ for $h_-$. Indeed $d\cdot h_\pm=\pm94$ for the
+Euclidean inner product, so the chosen squared length is
+$256+16-2(94/4)=225$. The incident lengths on the bank give the
+displayed angles. Each subdivision covers the same closed rhombus.
+All resulting mismatched subdivisions along the perimeter are
+allowed T-junctions.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \offset/\kind in {0/0,7/1}{
+ \begin{scope}[xshift=\offset cm,x={(3.15cm,0cm)},y={(1.157cm,2.93cm)}]
+ \fill[teal!8] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \foreach \i in {0,1,2,3}{
+  \pgfmathsetmacro{\lft}{\i/4}
+  \pgfmathsetmacro{\rgt}{(\i+1)/4}
+  \ifnum\kind=0
+   \draw[teal!65!black] (0,\lft)--(1,\lft)--(0,\rgt);
+  \else
+   \draw[teal!65!black] (\lft,1)--(\lft,0)--(\rgt,0)--cycle;
+  \fi
+ }
+ \draw[thick] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+ \draw[very thick,orange!80!black] (0,0)--(1,0);
+ \ifnum\kind=0
+  \node[below] at (.5,0) {\texttt{C}};
+ \else
+  \foreach \i in {0,...,3}{\node[below] at ({(\i+.5)/4},0) {\texttt{a}};}
+ \fi
+ \end{scope}}
+ \draw[<->,thick] (4.8,1.4)--(6.6,1.4);
+\end{tikzpicture}
+
+{\small The $h_+$ exchange with the bank rotated to horizontal.
+The four short edges replace one long edge on the highlighted side.}
+\end{center}
+\breakNine
+\begin{corollary}[The first rhombus, \textsc{proved} given W03, W04]
+In a crossing, some point of a non-bank side of $R(U,h_+)$ lies
+strictly inside a tile.
+\end{corollary}
+\begin{proof}
+The four vertices are $U,(76,4),(76,20),(61,16)$. They lie in the
+target. The rhombus lies on the bank side opposite the grid and
+the isolated right rhombus. Its points have $x\ge61$, whereas the
+left corner grid and the three base tiles lie in $x\le61$.
+Thus no seed interior is affected. Suppose the perimeter were
+covered. Replacing the interior by the four-step version would
+change the first \texttt{C} to \texttt{aaaa}, preserving the start
+$t$ and the crossing at 60. The other bank tiles have edges outside
+this interval on its supporting line and cannot lie inside the
+rhombus. This would give a crossing beginning with \texttt{a},
+contrary to W03. The initial side is covered by the first tile.
+By finiteness the missing boundary coverage on the other sides
+gives a point in a tile interior.
+\end{proof}
+
+\paragraph{Further tests (\textnormal{\scshape certified}, W08).}
+For each surviving word the checker tries the two substitutions and
+their inverses at each possible start. It records those that leave
+the survivor set. It checks containment, separation from the seeds
+and the adjacent word tiles, and the explicitly subdivided rhombi
+when applicable. At the first crossing rhombus 80 words already
+have a neighbouring tile entering the rhombus. The other 23 are
+blocked by the exchange. Over all tested starts there are 79
+exchange obstructions for 65 crossing words and 129 for 106
+endpoint words. Several can apply to one word. These are restrictions
+on fillings and give no further subtraction from the table.
+
+\subsection{Endpoint lists and the remaining question}
+The direct trees leave 202 endpoint words for 61a and 200 for 61c
+(\textsc{certified}, W05). The second list is contained in the
+first. The difference consists of \texttt{CxxCaC} and
+\texttt{CxxaaaaaC}. An endpoint tiling of 61a could be converted
+to one of 61c preserving the word by O06. Hence these two words
+also fail in 61a. The reverse conversion and its exceptions play
+no role in this inference.
+
+\paragraph{Combined reduction (\textnormal{\scshape conditional}, W06).}
+It suffices to study 103 crossing words over eleven starts and 200
+endpoint words. These 303 descriptions may each have many potential
+fillings. They are not counts of tilings. Whether origin 61 can be
+eliminated or realized remains \textsc{open} (W07).
+
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

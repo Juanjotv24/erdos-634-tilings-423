@@ -1,0 +1,278 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakSeven}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={Orientation classes and contact lengths (Section 7)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakSeven}{\clearpage}
+  \begin{document}
+  \setcounter{section}{6}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 7
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{Orientation classes and contact lengths}\label{sec:classes}
+
+\subsection{Boundary choices and signed inventories}
+Write $Z(r)=z^{r-3}$ in the frame of \S3. Traversing a tile
+counterclockwise gives the following cyclic lists of directed vectors,
+with a common multiplier $\sigma\in\{1,-1\}$.
+\[
+\begin{array}{c|ccc}
+ H_j&16Z(j)&15Z(j+2)&4Z(j+3)\\
+ K_j&4Z(j)&15Z(j+1)&16Z(j+3)
+\end{array}
+\]
+They close by $4z^2-z+4=0$. The two hands and the two signs exhaust
+the choices once one edge is fixed. The sign changes by a half-turn.
+A path between interiors can avoid the finitely many vertices and
+cross edges transversally. Thus positive-length adjacency connects
+all tiles and propagates integer indices from the boundary. Since
+$2\cos(\arg z)=1/4$ is rational and nonintegral, no distinct indices
+give parallel lines.
+
+\begin{proposition}[Boundary minimum, \textnormal{\scshape proved}, D01]
+At least five classes occur. For equality there are eight candidate sets.
+\end{proposition}
+\begin{proof}
+Every outer side contains a $c$. Otherwise each of its $n$ edges
+would put an obtuse angle at one of just $n-1$ internal joints,
+which each take at most one. The outer corners are acute.
+The base contains a $b$ by reduction modulo 4. At each base corner
+there is one $\beta$, and the three $\alpha$ sectors at the apex
+have dividing rays of indices 2 and 4. Reading the vector lists
+requires one member of each pair below.
+\[
+\begin{array}{l|lll}
+\text{base corners}&(H_0,K_0)&(H_3,K_3)\\
+\text{apex sectors}&(H_0,K_{-1})&(H_2,K_1)&(H_4,K_3)\\
+\text{base } b,c &(H_1,K_2)&(H_3,K_0)\\
+\text{leg }c\text{'s}&(H_0,K_{-3})&(H_6,K_3)
+\end{array}
+\]
+The two middle rows contain five disjoint pairs. With only five
+slots the last row forces $H_0,K_3$, which also cover the first.
+The three remaining binary choices are free at this stage.
+\end{proof}
+
+\paragraph{Inventory identity.}
+Let $h_j,k_j$ count positive minus negative tiles in the two classes,
+and put $H=\sum h_jX^j$, $K=\sum k_jX^j$. Subdivide along all
+joints and cancel internal lengths by direction. This gives
+\[
+ (16+15X^2+4X^3)H+(4+15X+16X^3)K=192+141X^3+192X^6.
+\]
+We work with Laurent polynomials, so this is coefficientwise.
+After division by $4X^2-X+4$ the identity becomes
+\[
+ (4+X)H+(1+4X)K=Q=48+12X-45X^2+12X^3+48X^4 .
+\]
+
+\breakSeven
+Let $B=X^2H+XK$ be the signed inventory of $b$ edges. Then
+\[
+ Q=4(1-X^2)H+(4+X^{-1})B,\qquad
+ B(1)=15,\quad B(-1)=9,\quad B_r\equiv Q_{r-1}\pmod4 .
+\]
+Subscripts denote coefficients. Thus the even coefficients sum to
+12 and the odd ones to 3. Let $y_r$ count exterior $b$ edges in
+direction $r$ and $L_r$ measure the interior length in that direction
+where a $b$ faces an $a$ or $c$, counting each segment once.
+All exterior edges have positive sign. Cancellation of $b$ against
+$b$ and the triangle inequality yield
+\[
+                        L_r\ge15|B_r-y_r|.
+\]
+
+\begin{proposition}[Contact bounds, \textnormal{\scshape proved}, D02--D03]
+With six classes, $L_2+L_4\ge180$. With any number of classes,
+$\sum_r L_r<60$ requires at least twelve classes.
+\end{proposition}
+\begin{proof}
+With six classes the signed support of $H,K$ is contained in $[0,3]$.
+Indeed a least index $m<0$ in their combined support gives
+$4h_m+k_m=0$, so both classes there occur. Only $K_{-1}$ among
+negative indices could meet any of the five disjoint pairs.
+Thus $m=-1$ and the six slots are exhausted. Neither $H_0$ nor
+$K_{-3}$ is available for the leg, impossible. Reflection excludes
+a largest index above 3. This only bounds nonzero signed counts.
+Consequently $B_2+B_4=12$, and $y_2=y_4=0$ gives the first bound.
+
+For the second, the congruence for $B_r$ agrees with that for
+$y_r$ on all directions by the three side lengths. Any nonzero
+difference costs at least 60. Hence $B_r=y_r$ everywhere.
+We get $y_3=3$ and $y_0+y_6=12$, both leg counts divisible by 4.
+Each leg must also fit a $c$, excluding 12. Reflect to put $y_0=4$.
+Substitution gives
+\[
+\begin{array}{c|rrrrrr}
+j&-1&0&1&2&3&4\\ \hline
+h_j&-1&8&2&-4&2&8\\
+k_j&4&1&-8&1&4&-2
+\end{array}
+\]
+with zero elsewhere. The solution is unique since the displayed
+identity determines $(1-X^2)H$ and then $XK$. All twelve entries
+are nonzero.
+\end{proof}
+The inequalities locate no contact. A large mixed length alone
+gives no contradiction.
+
+\breakSeven
+\subsection{Four traces for the five-class minimum}
+\begin{theorem}[Five-class exclusion, \textnormal{\scshape certified}, D04]
+A tiling of the specified $T_3$ would use at least six classes.
+\end{theorem}
+\begin{proof}
+Encode $H_j,K_j$ by $2j,2j+1$. The eight choices in D01 use
+indices $0,\ldots,7$ in this encoding. Reflection sends code $i$
+to $7-i$ and reverses the bits of a mask. The checker enumerates
+the $2^9$ boundary choices before forming the minimum masks.
+The following four contradictions therefore suffice.
+\begin{center}
+\begin{tabular}{rrrrrr}
+Mask & Mirror & Vertices & Named tiles & Clauses & RUP steps\\ \hline
+151&233&31412&23&25&1\\
+171&213&33296&48&50&1\\
+179&205&30645&39&41&1\\
+241&143&31360&8130&27006&9587
+\end{tabular}
+\end{center}
+The vertex column counts survivors of the monotone sweeps of
+\S11. The named tiles are variables in a proof. Each original
+clause is checked against the geometry and each derived clause
+by reverse unit propagation (RUP), ending in the empty clause.
+The four files and the negative tests are in the
+\texttt{five-classes} group. This argument uses no selected block.
+\end{proof}
+
+\subsection{Six classes up to reflection}
+\paragraph{Enumeration (\textnormal{\scshape proved}, D05).}
+Take one member of each of the nine pairs. Keep unions of size six
+and extend each union of size five by one distinct class. In the
+latter case the sixth must share a direction with the five by
+connectivity. They use directions within $[0,6]$, hence its
+starting index lies in $[-3,6]$. The size-six unions from the pairs
+already satisfy this index bound. For each resulting set start
+with direction 0, repeatedly adding all directions of any class
+meeting the current set. Keep the set if every class is reached.
+This finite enumeration gives 114 distinct sets. Independently
+filtering all six-element subsets of codes $-6,\ldots,13$ by the
+nine tests and connectivity gives the same sets. Reflection pairs
+them into 57 orbits. Take the lexicographically smaller sorted
+string of labels in each orbit, then sort the representatives by
+these strings and number from 1. The file \texttt{orbits.txt}
+records the labels. The numbering used by the checker is computed
+from the enumeration.
+
+\paragraph{Two structural tests (\textnormal{\scshape proved}, D06).}
+A direction is private to a class if no other selected class uses it
+and it is not $0,3,6$. On a maximal straight seam of this direction
+both banks must end together, since an extension on one bank
+would require coverage on the other. Each bank consists of equal
+edges of the same length. They pair by half-turns at their midpoints.
+If two directions are private, alternate the two crossings starting
+at a tile of the class. Every two crossings translate the original
+tile by twice the difference of the two midpoints, a fixed nonzero
+vector. This contradicts boundedness. The test removes 29 orbits.
+
+\breakSeven
+For the remaining sets discard signed unknowns outside $[0,3]$
+by the support argument of D02. In degrees 0 through 4 solve
+\[
+          4h_i+h_{i-1}+k_i+4k_{i-1}=Q_i
+\]
+over the rationals, using zero for absent classes. Six further
+sets have unique solutions with nonintegral entries. The checker
+performs elimination with fractions and leaves free systems alone.
+
+\paragraph{Geometric exclusions (\textnormal{\scshape certified}, D07).}
+Fourteen of the remaining 22 orbits have RUP contradictions in
+the files with prefix \texttt{cs}. For each edge direction use
+the determinant with that direction as a height. Both distances
+to the extreme heights must belong to the semigroup of absolute
+edge increments by \S11. After removing zeros and dividing by the
+gcd, shortest paths modulo the smallest generator give the least
+attainable value of each residue. Every larger value of that
+residue is attained by adding copies of this generator.
+These filters and boundary subdivisions only remove impossible
+responses. The first stage leaves
+$4,12,34,41,42,50,51,53$.
+
+\paragraph{Choosing a frame.}
+Once the block is selected one must try both signs of each orbit.
+A minus here denotes the reflected set. Require the classes of
+the fixed tiles in \texttt{required.py} and an $a$ or $c$ on the
+other bank in direction 1. The checker runs 18 further proofs.
+The fifteen \texttt{cpak} traces use the selected face without
+prescribing its starting angle. The three \texttt{cborde} traces
+use L07 and the following additional tests.
+\begin{itemize}
+\item In sets 12 and 53, $H_3$ is absent. A $c$ starting at
+$\beta$ on the left base is unavailable. Hence four initial $a$'s
+and their three internal gap tiles follow from B10 and B11.
+For 53 at 73 the prefix after 16 has subdivision distances from
+16 in $\langle4,15\rangle$, no initial $\gamma$ and no final $c$.
+\item For 50 at 73, $H_3$ is available. Enumerate oriented words
+of length 73 in the metric of the base with three $b$'s, initial
+$\beta$, no adjacent obtuse angles, and the restrictions of
+\S5.1. Apply L04 and L07. Allow every oriented interval in the
+45 remaining words. No initial short grid is assumed here.
+\item On either leg propagate attainable distances from the apex.
+A short step is forbidden below 60 and at $61,62,63,77,78,93$ by
+L01--L02 and the individual distance traces. Enumerate all sixteen
+regular four-step words per leg and both central apex tiles,
+filtering by classes and vertex heights. Starts at position $i$
+lie in $[15i,16i]$, $0\le i<4$, with the next position at least 60
+after these four. Thus distinct placements at the same position
+exclude each other and successors must come from compatible words.
+\end{itemize}
+
+\breakSeven
+\paragraph{One example (\textnormal{\scshape certified}, D08).}
+For set 12 at 77 the selected face can use only $H_1$ after
+filtering. The file \texttt{cborde12\_77.cert.gz} has 2727 named
+tiles, 8249 initial clauses and 3482 RUP steps. Of the initial
+clauses 627 use the double-incidence test of \S11. The exclusion of
+this occurrence is distinct from eliminating set 42 globally.
+
+\paragraph{Combined result (\textnormal{\scshape conditional}, D09).}
+Combining the reduction of \S6 with the two orientations and the
+checked exclusions gives the following table. Only traces needed
+after class compatibility are counted in its middle column.
+\begin{center}
+\begin{tabular}{lll}
+Selected origin & Sets excluded by trace & Remaining signed sets\\ \hline
+$16,31,46$ & $42$ at each & $-34$\\
+$61\mathrm{a},61\mathrm{c},65,69$ & $42$ at each & $4,12,-34,41,50,51,53$\\
+$73$ & $42,50,53$ & $4,12,-34,41,51$\\
+$77$ & $4,12,-34,41,42,50,51,53$ & none
+\end{tabular}
+\end{center}
+Set $42=\{H_0,H_1,H_2,K_0,K_2,K_3\}$ disappears from all rows.
+The total is $29+6+14+1=50$ orbits excluded out of 57.
+At 77, D04 also excludes five classes, so at least seven are
+necessary there. This is a restriction on a tiling with this
+selected origin.
+
+\subsection{What the surviving sets mean}
+\paragraph{Open question D10 (\textnormal{\scshape open}).}
+Does any one of the seven surviving six-class orbits admit a tiling?
+For the first three origins the only surviving signed choice is
+$-34=\{H_0,H_1,K_0,K_1,K_2,K_3\}$. Even a negative answer for all
+seven orbits would leave higher class counts untreated. In particular
+the empty row at 77 does not remove that origin from the unrestricted
+problem. The branch and word checks in \S\S8--10 do not assume a
+six-class upper bound.
+
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

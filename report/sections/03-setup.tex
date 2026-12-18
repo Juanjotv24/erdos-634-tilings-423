@@ -1,0 +1,43 @@
+\section{Notation and setup}
+A tiling is a finite cover of a closed target by closed triangles
+with pairwise disjoint interiors. Congruences may reverse orientation.
+A T-junction is allowed. A \emph{bank} of a straight seam is the
+list of tile edges incident on one side of it. Opposite banks can
+subdivide the same interval differently.
+
+Use $a=ef$, $b=f^2-e^2$, $c=f^2$ and let $\alpha,\beta,\gamma$
+be the respective opposite angles. Choose $z$ on the upper unit
+semicircle with $z+z^{-1}=e/f$. Represent $(x,y)$ by $x+yz$.
+For vectors $p=(x,y)$ and $q=(u,v)$ we use
+\[
+ |p|^2=x^2+(e/f)xy+y^2,\qquad [p,q]=xv-yu.
+\]
+Twice the signed area equals the determinant times
+$\Im z$. The triangle $0,(a,0),(a,b)$ has the required lengths.
+In this frame the vertices of $T_M(e,f)$ are
+\[
+ O=(0,0),\qquad B=(Me(3f^2-e^2),0),\qquad A=(Mef^2,Mbf).
+\]
+The two leg lengths follow from the norm, and division of the
+determinant by $ab$ gives $(3f^2-e^2)M^2$ tiles.
+
+Unless stated otherwise from \S5 on, $(e,f)=(1,4)$,
+$z=(1+i\sqrt{63})/8$, and $Z(r)=z^{r-3}$. Thus $4z^2-z+4=0$.
+The target $T_3$ has $B=(141,0)$ and $A=(48,180)$. The positively
+oriented edges have indices $3,0,6$ in order. With
+$\theta=\arg z$, the cosine law gives
+$\alpha=\pi-2\theta$, $\beta=3\theta-\pi$, $\gamma=\pi-\theta$.
+A scalar distance along an edge is measured in physical length,
+even when the diagram uses oblique coordinates.
+
+\paragraph{Evidence labels.}
+\textsc{Proved} denotes a written proof. \textsc{Certified} denotes
+a finite implication checked from the specified inputs.
+\textsc{Construction} gives explicit placements or a rule producing
+them. \textsc{Conditional} identifies a hypothesis or earlier
+reduction essential to the conclusion. \textsc{Negative} records
+an unsuccessful search. \textsc{Open} marks questions left unresolved.
+The file \texttt{docs/claims.csv} assigns a primary status to each
+claim and records prerequisites. A computational check of a local
+contradiction presupposes the mathematical justification for the
+local input.

@@ -1,0 +1,25 @@
+e,f,M,mask,vertices,candidates,outcome
+4,5,2,143,7129,20944,boundary eliminated
+4,5,2,151,6105,16805,boundary eliminated
+4,5,2,171,6002,16457,boundary eliminated
+4,5,2,179,7875,24180,boundary eliminated
+4,5,2,205,8088,25059,boundary eliminated
+4,5,2,213,6870,20290,boundary eliminated
+4,5,2,233,6746,19728,boundary eliminated
+4,5,2,241,7908,24656,boundary eliminated
+2,5,2,143,17949,67399,boundary eliminated
+2,5,2,151,17992,62230,boundary eliminated
+2,5,2,171,19957,74519,boundary eliminated
+2,5,2,179,16097,54266,boundary eliminated
+2,5,2,205,15779,52537,boundary eliminated
+2,5,2,213,18635,65833,boundary eliminated
+2,5,2,233,18522,64177,boundary eliminated
+2,5,2,241,16332,57400,boundary eliminated
+3,4,3,143,20336,101391,boundary eliminated
+3,4,3,151,18386,89119,boundary eliminated
+3,4,3,171,18887,89955,boundary eliminated
+3,4,3,179,22490,117143,boundary eliminated
+3,4,3,205,22269,114876,boundary eliminated
+3,4,3,213,17994,84635,boundary eliminated
+3,4,3,233,18687,90375,boundary eliminated
+3,4,3,241,21142,106952,boundary eliminated

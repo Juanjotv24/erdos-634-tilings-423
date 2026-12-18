@@ -1,0 +1,444 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakSix}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={The forced block at the base (Section 6)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakSix}{\clearpage}
+  \begin{document}
+  \setcounter{section}{5}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 6
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{The forced block in \texorpdfstring{$T_3(1,4)$}{T3(1,4)}}\label{sec:forced-block}
+
+Write $T_M=T_M(1,4)$ for the triangle with equal sides $64M$ and
+base $47M$. Use $a=4,b=15,c=16$ also as edge letters, with opposite
+angles $\alpha,\beta,\gamma$. Then $\pi=3\alpha+2\beta$,
+$\gamma=2\alpha+\beta$ and $\alpha,\beta$ are rationally independent
+(\S4.1). The base corners are $\beta$ and the apex is $3\alpha$.
+We allow reflections and T-junctions. A block will always specify
+actual tiles, including their internal subdivisions.
+
+The geometric argument B01 covers every tiling. It implies the base
+inventory B04 before any computation. To deduce the selected grid B03,
+the only further input is the validity of the thirteen trapezoid
+certificates B02 under their stated premises. The later tests restrict
+its position. Appendix~F gives a separate count on an admissible leg.
+
+\subsection{Selecting a run and following the first interchange}
+We adapt the stopped runs and trapezoids of
+\href{https://arxiv.org/pdf/2607.23453v4\#page=27}{Beeson and Ro\c{s}u,
+v4, \S11, Lemmas~32--34}. We track three short lengths separately
+to handle widths four and five. We do not apply their short-run result
+outside its range. Theorem~4.1 is not needed.
+
+\begin{lemma}[Selection, \textsc{proved}]\label{lem:select}
+On the base of $T_M$, after reflection if necessary, one can select
+$n$ consecutive $c$-edges with the following properties.
+The first tile starts with $\alpha$ at $U$. On its $b$-ray the
+opposite edge starts at $U$ with length $a$ or $c$. The last edge
+ends at a \emph{stop}, meaning the end of the base or an adjacent
+outside tile contributing $\gamma$ there.
+\end{lemma}
+\begin{proof}
+A corner $\beta$ takes one $\beta$ and the apex takes three $\alpha$'s.
+On any outer side there must be a $c$. Otherwise each of the $m$
+edges supplies one obtuse end, but only the $m-1$ internal junctions
+can take one, at most once each. Between maximal runs of $c$'s orient
+each $a,b$ towards its $\gamma$. A right arrow followed by a left
+arrow is impossible. Each intervening string therefore stops at least
+one adjacent run. The two outer ends are stopped too, since an arrow
+cannot point into a target corner. For $s$ runs at least $s+1$ ends
+are stopped. Some run is stopped at both ends.
+
+If an end of this run presents $\alpha$, it is internal to the base.
+Its neighbour supplies $\gamma$ and the free angle $\beta$ puts
+$a$ or $c$ opposite the first $b$. Read from that end. Otherwise
+both ends present $\beta$. The sequence must change from an edge
+starting with $\beta$ to one starting with $\alpha$. At that joint
+two $\alpha$'s leave $\alpha+2\beta$, hence one $\alpha$ and two
+$\beta$'s. At least one bounding ray touches a $\beta$. Start there
+towards the corresponding stop, retaining just that part of the run.
+In both cases $U$ is internal to the base, since a base corner has
+angle $\beta$ and cannot take the initial $\alpha$.
+\end{proof}
+\breakSix
+\paragraph{Coordinates and the two shapes.}
+In the oblique basis $(1,z)$ with $z=(1+i\sqrt{63})/8$, write
+\[
+ E=(16,0),\quad F=-15z^{-2}=(225/16,15/4),\quad
+ G=F-E=4z^{-3},\quad X(i,j)=U+iE+jF .
+\]
+Thus $G$ is parallel to the right leg. Write $D_{ij}$ for the tile
+on $X(i,j),X(i+1,j),X(i,j+1)$, with angles $\alpha,\beta,\gamma$
+in that order. Write $I_{ij}$ for its half-turn about the midpoint
+of the short side. For $1\le r\le s$ define $T(s,r)$ by taking
+\[
+ \begin{array}{ll}
+ D_{ij}:& i\ge0,\ 0\le j<r,\quad i+j\le s-1,\\
+ I_{ij}:& i\ge0,\ 0\le j<r,\quad i+j\le s-2 .
+ \end{array}
+\]
+It contains $r(2s-r)$ tiles. The full grid $H(w)=T(w,w)$ has
+$w^2$ tiles. The parentheses distinguish a block from an orientation
+class. An \emph{interchange} at $X(i_0,r)$ is a tile starting with
+$\alpha$ there, with $b$ directed horizontally right and $c$ along
+$F$, interchanging the ordinary lengths.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.04cm,y=.78cm]
+ \foreach \u/\s/\r in {0/4/4,7/5/2}{
+ \begin{scope}[xshift=\u cm]
+ \fill[teal!9] (0,0)--(\s,0)--(\s-\r,\r)--(0,\r)--cycle;
+ \pgfmathtruncatemacro{\last}{\r-1}
+ \foreach \j in {0,...,\last}{
+ \pgfmathtruncatemacro{\imax}{\s-\j-1}
+ \foreach \i in {0,...,\imax}{
+ \draw[teal!65!black] (\i,\j)--(\i+1,\j)--(\i,\j+1)--cycle;
+ }
+ \draw[teal!65!black] (0,\j+1)--(\imax,\j+1);
+ }
+ \node[below] at (0,0) {$U$};
+ \node[below] at (\s,0) {$X(\s,0)$};
+ \end{scope}}
+ \node[above] at (0,4) {$X(0,4)$};
+ \filldraw[fill=orange!18,draw=orange!75!black,thick]
+ (8,2)--(8.9375,2)--(8,3.06667)--cycle;
+ \draw[very thick,orange!75!black] (8,2)--(8.9375,2);
+ \node[above] at (8,3.06667) {interchange};
+ \node[above right] at (10,2) {$R$};
+ \draw[<->] (8,1.64)--(10,1.64) node[midway,fill=white,inner sep=1pt] {$d=2$};
+ \node at (2,-1) {$H(4)$}; \node at (9.5,-1) {$T(5,2)$ with $i_0=1$};
+\end{tikzpicture}
+
+{\small Drawn in $(i,j)$ coordinates. The example on the right
+illustrates a step of the argument, before imposing the stop.}
+\end{center}
+
+\begin{proposition}[Growth, \textsc{proved}, B01]\label{prop:growth}
+For a selected run, either $H(4)$ occurs or there is a $T(s,r)$
+with $1\le r\le3$, $r<s\le n$, and an interchange at $X(i_0,r)$
+with $0\le i_0<s-r$. In this second outcome the upper partition
+from that interchange ends exactly at $R=X(s-r,r)$ and
+$d=s-r-i_0\ge4$. In particular no selected run has $n<4$.
+\end{proposition}
+\breakSix
+\begin{proof}
+We will use two facts repeatedly. First, for $1\le j\le3$ a partition
+of $4j$ uses only 4's, a partition of $15j$ uses only 15's, and
+$16j$ admits no 15. The last two assertions follow by counting 15's
+modulo four. Second, on a straight side already covered by tiles on
+one side, at each interior point away from the finitely many vertices
+a half-disk is occupied. If the segment is internal, edges on the
+other side cover it by closure. Their relative interiors are disjoint.
+Where an opposite edge passes an endpoint it occupies a half-disk
+and stops any transverse edge from entering that half-disk.
+
+\emph{Growing a grid.}
+Start with $D_{00}=H(1)$. Given $H(w)$ with $w\le3$, let $P=X(0,w)$
+and $S=X(w,0)$. The opposite bank along $UP$ starts at $U$ with
+$a$ or $c$ by selection. An endpoint at $P$ would partition $15w$
+starting with that edge. Thus an opposite edge passes $P$. The ray
+from $U$ is internal since there are tiles on both sides, so $P$
+is interior. The free sector between the forward ray and $PS$ has
+angle $\pi-\gamma=\alpha+\beta<\gamma$.
+
+The opposite partition of $PS$ can overrun neither $P$ nor $S$,
+by the crossing and the base respectively. If $S$ were the right
+corner, the grid's $\beta$ there would put $PS$ on the outer leg,
+contrary to $P$ being interior. The length $4w$ therefore forces $w$
+whole $a$-edges. The first starts with $\beta$ at $P$ and ends with
+$\gamma$. Two obtuse angles cannot meet on this side of the line.
+All the others have the same order, giving precisely
+$I_{i,w-1-i}$ for $0\le i<w$. At $S$ the arriving $\gamma$ rules
+out the final stop. Thus $w<n$. The free $\alpha$ and the next
+base $c$ force $D_{w,0}$.
+
+Visit $X(w-j,j)$ in order $j=1,\ldots,w$. So long as preceding
+choices agree with the grid, the available angle is $\alpha$ between
+the positive horizontal ray and $F$. For $j<w$ put $i=w-j$. The grid $H(w)$ contributes
+$D_{i-1,j}$ at $\beta$, $D_{i,j-1}$ at $\gamma$ and $I_{i-1,j-1}$
+at $\alpha$. The two new tiles $I_{i-1,j}$ and $I_{i,j-1}$ contribute
+$\gamma$ and $\beta$, respectively. These five angles sum to
+$2\beta+2\gamma+\alpha=2\pi-\alpha$.
+At $j=w$ the passing edge takes a half-disk, leaving the same angle
+after $\beta+\gamma$. Thus either $D_{w-j,j}$ occurs or the lengths
+15 and 16 interchange on the two rays. With no change we reach
+$H(w+1)$. The first interchange at $j$ leaves exactly the required
+rows of $T(w+1,j)$ and a witness at $i_0=w-j$, initially with $d=1$.
+
+\emph{Following an interchange.}
+Given these rows, the top segment from $X(i_0,r)$ to $R$
+has length $16d$, is covered from below and starts above with the
+witness's $b$. The upper partition starts exactly there because
+the witness itself starts there. Either it ends at $R$ or an edge
+passes $R$. In the former case the number of $b$'s is positive and
+divisible by four. Thus $16d\ge60$ and $d\ge4$.
+\breakSix
+In the latter case the horizontal edge through $R$ blocks the
+diagonal from $X(s,0)$ to $R$. The two corners below at $R$ contribute
+$\alpha+\gamma$, leaving $\beta$ in the lower half-disk. The
+diagonal is stopped below by the base. Its foot cannot be a base
+corner, as this would put $R$ on the outer leg while a horizontal
+edge passes through it. Since the diagonal has length $4r$ with
+$r\le3$, the same argument forces $I_{s-1-j,j}$ for $0\le j<r$.
+At the foot $\gamma$ again gives $s<n$ and forces $D_{s,0}$.
+
+Visit $X(s-j,j)$ for $1\le j<r$. If each placement is ordinary,
+we have $T(s+1,r)$ with the old witness. The first interchange at
+$j$ instead yields $T(s+1,j)$ with $i_0=s-j$, resetting $d$ to 1.
+The width increases and the height never increases. Since the width
+cannot exceed $n$, a continuing sequence of passes is impossible.
+This proves the alternative.
+\end{proof}
+
+\subsection{From the alternative to a block on the base}
+Let $(x,y,\ell)$ count the three letters $a,b,c$ in the base of
+$T_3$. Then
+\[
+ 4x+15y+16\ell=141,\qquad \ell\ge1,\qquad y=3\ \text{or}\ 7.
+\]
+Seven $b$'s leave room for at most two $c$'s. With three $b$'s
+there are at most six $c$'s. If six were consecutive only three
+$b$'s would remain outside them, and some $\beta$ corner would touch
+a $b$. Thus $n\le5$. Proposition~\ref{prop:growth} leaves $H(4)$
+or $T(5,1)$ with $r=1,i_0=0,d=4$. Both alternatives already consume
+at least four $c$'s. Consequently $y=3$ \emph{before} we use any
+computational exclusion. This avoids presupposing the inventory in
+the trapezoid tests.
+
+\paragraph{Exactly three edges of length 15 (\textnormal{\scshape proved}, B04).}
+Equivalently, on removing four $c$'s the remaining length 77 satisfies
+$15y\equiv77\bmod 4$ and $15y\le77$, giving $y=3$. The full
+inventories are $(8,3,4),(4,3,5),(0,3,6)$. Without growth the base
+equation alone would also allow seven $b$'s.
+
+For a prescribed strip of $m=4$ or $5$ consecutive $c$'s, count each
+other $c$ as four units of size 4. There are $p_*=(141-16m-45)/4$
+units outside, eight or four. Thus $u=4p+15q$ with $0\le q\le3$.
+The start $U$ presents $\alpha$, so there is a nonempty prefix.
+Its first edge at the corner is $a$ or $c$, hence $1\le p\le p_*$.
+If $p=p_*$ the suffix must be empty by the other corner, giving $q=3$.
+The residues determine $q$ uniquely. This leaves $4(p_*-1)+1$
+placements in each test.
+\breakSix
+\paragraph{The trapezoid tests (\textnormal{\scshape certified}, B02).}
+Each test starts with the outer triangle, the inventory just obtained,
+the nine tiles of $T(5,1)$, and an opposite edge from $U$ along $F$
+of length 4 or 16. The following table specifies which tests also
+use the interchange.
+\[
+\begin{array}{c|l}
+ \text{extra tile required}&\text{excluded }u\\ \hline
+ \text{none}&4,8,12,19,23,27,34,38,42,49,53\\
+ \text{interchange at }X(0,1)&57,61
+\end{array}
+\]
+The extra tile has vertices $Y,\ Y+(15,0),\ Y+(16/15)F$ where
+$Y=X(0,1)$. These thirteen contradictions exhaust the trapezoid
+placements. 
+\paragraph{Block extraction (\textnormal{\scshape certified}, B03).}
+By Proposition~\ref{prop:growth} and the inventory argument, the
+only alternative to $H(4)$ is one of those thirteen placements.
+Applying B02 leaves $H(4)$ with the same initial bank condition.
+The computation enters this deduction only through B02. We never assume that every
+run of four $c$'s supports this grid.
+
+\subsection{Exclusions, legs and corner conditions}
+\paragraph{The block tests (\textnormal{\scshape certified}, B05).}
+Now prescribe the sixteen tiles of $H(4)$ instead, with the three
+base inventories and the same opposite-edge choice. There are 29
+initial placements. The following lists are disjoint.
+\[
+\begin{array}{c|l}
+ \text{check}&\text{excluded }u\\ \hline
+ \text{initial block tests}&4,8,19,23,24,28,34,38,39,43,49,53,54,58\\
+ \text{left end}&12,27,42,57\\
+ \text{right end}&20,35,50
+\end{array}
+\]
+The last two rows differ in where the search expands incidences,
+with the same premises. This gives $29-14-4-3=8$ surviving origins.
+
+\paragraph{What a certificate assumes.}
+The \texttt{forced-block} checks orient tiles counterclockwise and
+the boundary clockwise. At any point and line direction, endpoints
+of directed edges must balance by subdivision and cancellation.
+A selected tile therefore needs a response of opposite incidence,
+unless the boundary already supplies it. For each required response
+the checker reconstructs both hands, both senses and each of the
+three edge lengths at the given point. It checks containment, exact
+separation and boundary feasibility. A vertex on an outer side must
+be a partition point, since a spanning edge there takes the local
+half-disk. The pieces on either side of a fixed base interval must
+leave lengths in $4\mathbb Z_{\ge0}+15\mathbb Z_{\ge0}$. These
+tests impose no global restriction on directions.
+
+The initial clauses express the prescribed tiles, possible responses
+and incompatible overlaps. Each reverse unit propagation (RUP) step
+negates a proposed clause and derives conflict by unit propagation
+from checked clauses. The last clause is empty. This certifies the
+finite contradiction relative to its premises. Section~11 specifies
+the file format. All 48 proof files are in the \texttt{forced-block} group.
+\breakSix
+
+\paragraph{Corner inputs (\textnormal{\scshape certified}, B10).}
+There are two distinct uses of corner information.
+First, under the same block premises, adding a $c$ at the left base
+corner gives a contradiction for $u=16,31,46,61$. Adding a $c$ at the
+right gives one for $u=16,31,46$. These seven tests impose the indicated
+corner separately. The affected prefix or suffix has only four units
+of length 4 besides its $b$'s, so starting with $a$ rules out any $c$
+on that side of the block.
+
+Second, six local corner tests exclude a $b$ or $c$ starting with
+$\alpha$ at distance 4, 8 or 12 along a ray from a $\beta$ corner.
+The target must agree with the sector throughout the open disk of
+radius 56, which holds here since the opposite line is at distance
+$141\sin\beta>131$. Each test assumes just the indicated start and
+local boundary. To reach any of those distances one must use only
+$a$'s, each starting with $\beta$ and ending with $\gamma$. A $b$
+cannot then start with $\gamma$ either. Thus a prefix made only of
+$a,b$ with four $a$'s starts with all four. An initial $c$ with
+$\beta$ is a different possibility unless excluded separately.
+
+\paragraph{Fourth joint (\textnormal{\scshape certified}, B07).}
+In 61a the right suffix is $a^4$. At $V=(125,0)$ it meets the grid's
+$c$ starting with $\beta$ when read from the right. The free sector
+is $\alpha$. Write $P=V+4G$, $h=(4,0)$ and $V_j=V+jG$.
+The certificate uses only the four diagonal tiles
+$\{V_j,V_{j+1},V_j-E\}$ for $0\le j<4$, the right corner conditions
+and the contrary choice
+\[
+             \{V,\ V-16z^{-1},\ V+15z^{-3}\}.
+\]
+That choice starts a 16 opposite the last 15 of the corner row.
+The short-row argument below then gives the full right grid, its
+four leg steps of 16 and the opposite partition of 60 by 4 and 16.
+These are consequences of the contrary choice. They cannot be
+imposed on all of 61a.
+
+The sector check uses radius 69. The largest squared distance of a
+named vertex is $18775/4<69^2$. Alternatives extending beyond the
+disk are not discarded for that reason. Along the base and leg the
+test uses the respective prefixes $a^4c$ and $c^4$ from the corner.
+At an internal end of the partition of 60 it requires continuation
+by a 4 or 16 within that segment. In addition to single responses,
+two incidences of the same sign require both senses of the opposite
+sign, since repeating the same ray would overlap interiors. The
+contradiction uses 169 tile variables, 302 geometric clauses and 53
+RUP steps. It forces the ordinary tile
+\[
+       \{V,P,P+h\}=\{(125,0),(469/4,15),(485/4,15)\}.
+\]
+This eliminates a joint choice, leaving 61a itself open.
+\breakSix
+\subsection{Which positions are fixed?}
+\paragraph{The short-row argument (\textnormal{\scshape proved}, B11).}
+We give the local step of the barrier argument of \S5.2 so the
+dependence of B07 on the contrary choice is explicit. In a corner
+frame put $e_0=(4,0)$ and $f_0=(4,15)$, of lengths 4 and 16, with
+$f_0$ on the actual outer ray. Start with $m\le4$ short edges on
+a floor, which may be an outer side or a segment covered from below.
+The angle at the start is $\beta$, and the outer ray continues
+past $mf_0$. The $m$ triangles have vertices
+\[
+  ie_0,\quad (i+1)e_0,\quad ie_0+f_0,\qquad 0\le i<m.
+\]
+Indeed each starts with $\beta$ and ends with $\gamma$.
+Call the right boundary of the proposed grid the segment from
+$me_0$ to $mf_0$. It points along $f_0-e_0$, of length 15 per step.
+If the opposite bank starts there with 4 or 16, it must pass each
+level $15j$ for $1\le j<m$ as the segment is exposed. A partition
+ending there could use only 15's.
+
+Here is the induction giving the grid under these intermediate
+crossings. For $m=1$ the first tile suffices. At internal joint
+$i$, $1\le i<m$, the gap $\alpha$ could place length 16 opposite
+the preceding 15. Such a swap gives the crossing condition for the
+first $i$ positions. Induction completes their grid, so the bank
+would end at the actual outer ray at length $15i$, impossible with
+initial 16. Thus all internal gaps are ordinary. Their upper edges
+form a floor from $f_0$ to $f_0+(m-1)e_0$. The actual ray stops its
+left end and the first crossing stops its right end. Its length
+$4(m-1)\le12$ forces $m-1$ short edges. The outer angle is again
+$\beta$ and all remaining crossings are inherited. Induction finishes
+the grid. The internal-gap argument itself requires no condition
+at the last joint.
+
+If $m=4$ and the next tile begins with $\alpha$, the remaining $\beta$
+at $4e_0$ supplies the required 4 or 16 on the bank. The partition
+of 60 ends at the outer ray and cannot contain four 15's, so it
+uses only 4 and 16. If the next tile instead starts with $\beta$ on
+a $c$, the free angle is $\alpha$. For $m\le3$ swapping at that
+last joint would likewise force a partition of $15m$ starting with
+16. The ordinary tile there is therefore
+\[
+       \{me_0,\ me_0+f_0-e_0,\ me_0+f_0\}.
+\]
+For $m=4$ the length argument alone fails at the last joint. This
+is precisely why B07 needs its own certificate.
+
+\breakSix
+\paragraph{Counting common placements (\textnormal{\scshape conditional}, B08).}
+In these coordinates the mirror that exchanges the two base corners
+is $(x,y)\mapsto(141-x-y/4,y)$. Together with translation this gives
+the placement at the opposite end of the base from each local formula.
+Count each triangle by its unordered triple of vertices.
+
+For $u=16,31,46$ let $q=(u-16)/15$. The corner conditions and
+the inventory force the exact base word
+\[
+                 a^4 b^q c^4 b^{3-q} a^4 .
+\]
+When read inwards from either corner the $a,b$ edges all end with
+$\gamma$, since two $\gamma$'s cannot face each other. After the
+four short edges the next tile starts with $\alpha$, including the
+case $q=0$ where it is the first tile of the grid. Both corners thus
+supply complete grids. Adding the three $b$-tiles and the base grid
+gives $16+16+3+16=51$.
+
+For $u=61$ the common prefix is $a^4 b^3 c^4$. Only the left corner
+gives the whole corner grid by this argument. Together with the three
+$b$-tiles and the base grid it fixes 35 tiles. The remaining length
+16 gives two endings. In 61a the four short edges give four tiles
+and three gaps, and B07 gives the eighth. In 61c one $c$ with
+$\beta$ at the corner gives one tile. These additional lists have
+no common tile. The counts for the two branches are 43 and 36.
+
+For $u=65,69,73$ the right suffix has $m=(77-u)/4$ short edges.
+There are $m$ boundary tiles, $m-1$ internal gap tiles and the final
+ordinary joint against the grid, giving $16+2m$. At $u=77$ the
+block reaches the right corner, so its leg tiles cannot be counted
+again.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Origin $u$ &16&31&46&61&65&69&73&77\\ \hline
+Common placements recorded &51&51&51&35&22&20&18&16\\
+Outside this list &372&372&372&388&401&403&405&407\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{What remains (\textnormal{\scshape open}, B09).}
+The first row gives lower bounds conditional on the reduction. It
+counts only specified placements common to the branches at each
+origin. In particular it excludes no branch by counting a second
+structure whose location depends on the leg. The eight origins are
+necessary alternatives for a selected block up to reflection. They
+are neither eight tilings nor a partition into disjoint sets of tilings.
+No completion or impossibility for any one of them follows here.
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

@@ -1,0 +1,492 @@
+% Standalone: run pdflatex twice on 04-rigidity.tex.
+% For inclusion define \TilingsMain in the parent and load the packages below.
+% The parent provides the theorem environments and the section counter.
+\ifdefined\TilingsMain
+  \newcommand{\rigbreak}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={Rigidity of similar enlargements (Section 4)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\rigbreak}{\clearpage}
+  \begin{document}
+  \setcounter{section}{3}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 4
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+
+\section{Rigidity of similar enlargements}\label{sec:rigidity}
+
+Let $0<e<f$ be coprime integers. Write $R$ for the triangle with sides
+\[
+       a=ef,\qquad b=f^2-e^2,\qquad c=f^2
+\]
+opposite $\alpha,\beta,\gamma$, respectively. For an integer $k\ge1$ let
+$\Delta_k$ be a copy of $R$ enlarged by a factor $k$. We tile it by congruent
+copies of $R$, allowing reflections and T-junctions. A tiling covers the
+closed target and has pairwise disjoint tile interiors. Area gives exactly
+$k^2$ tiles. Dividing each side into $k$ equal parts and drawing parallels
+to the sides gives the \emph{ordinary grid}. We call $\Delta_k$ rigid if
+every tiling has this same set of triangles.
+
+\begin{theorem}[Small enlargements, \textsc{proved}]\label{thm:small}
+For every $1\le k\le f$, the triangle $\Delta_k$ is rigid.
+\end{theorem}
+
+Each gap between successive tiles of the first row admits two candidate
+placements. We choose a reversed gap of least index over \emph{all}
+eligible rows. Each time its diagonal meets another row, a length constraint
+forces a T-junction. This junction fixes the end of a shorter row. The choice
+of index prevents the shorter row from reversing in turn.
+
+\subsection{Rigidity through scale \texorpdfstring{$f$}{f}}\label{sec:small}
+
+\paragraph{Relation to earlier work.}
+Beeson's \href{https://arxiv.org/pdf/1206.2229v6}{\emph{Triangle Tiling},
+v6, Lemma~7} gives the obtuse-angle count used below. Lemma~8 there has a
+stronger conclusion under additional hypotheses. Its strict upper bound
+on all target angles fails at our $\gamma$-corner. Theorem~21 and Table~4
+there concern isosceles targets, whereas here the target is similar to the tile.
+
+The three arithmetic assertions below are parts (A)--(C) of
+Lemma~30 of \href{https://arxiv.org/pdf/2607.23453v4}{Beeson and Ro\c{s}u,
+\emph{Tiling a triangle into a prime number of congruent triangles}, v4},
+on p.~22, stated for $1\le n<k$. We write $(e,f,j)$ for $(m,k,n)$.
+The argument below includes $j=1$. Their \S11, especially
+Lemmas~32 and~33, uses a stopped run of $c$-edges, a trapezoid of grid
+tiles and a transverse edge that prevents a segment from continuing.
+We use this geometric method. Here we start on the $b$-side of a similar
+triangle. We force the transverse edge on the diagonal and use it to
+terminate the next horizontal row. We found no statement of grid
+rigidity for similar enlargements of this family in either version cited above.
+
+The note \href{https://erdosproblems.ai/wiki/research/leads/congruent_triangle_counts/inflation_boundary}{\emph{Boundary Rigidity of Small Group-1 Inflations}}
+records the boundary rows through $f$ and proves grid uniqueness through
+$\max\{e,\lceil f/e\rceil\}$. It credits Bonfioli's companion paper for the
+two gap placements and the strip induction, and uses an argument of Paliy
+for part of its range. Our comparison with that companion paper is through
+the note. The point to check here beyond that grid range is the minimum
+over rows in Lemma~\ref{lem:descent}. We make no priority claim.
+\rigbreak
+\paragraph{Angles and short lengths.}
+The cosine law gives $2\cos\alpha=2-e^2/f^2$ and
+$\cos\gamma=-e/(2f)=-\sin(\alpha/2)$. Thus
+\[
+ \gamma=\frac{\pi+\alpha}{2}=2\alpha+\beta>\frac{\pi}{2},
+ \qquad 3\alpha+2\beta=\pi.
+\]
+If $\alpha/\pi$ were rational, $2\cos\alpha$ would be a rational algebraic
+integer strictly between 1 and 2. Hence $\alpha/\pi$ is irrational and
+$\alpha,\beta$ are linearly independent over $\mathbb Q$. In particular
+a sector of angle $\alpha$ or $\beta$ at a tile vertex can only be filled
+by one corner of that same angle. The three side lengths are distinct.
+
+\begin{lemma}[Short lengths, \textsc{proved}]\label{lem:short}
+For $1\le j<f$, the only partitions of $ja$ and $jb$ into lengths from
+$\{a,b,c\}$ use $j$ copies of $a$ and $j$ copies of $b$, respectively.
+No such partition of $jc$ uses $b$.
+\end{lemma}
+\begin{proof}
+Write a partition as $xa+yb+zc$ with nonnegative integral coefficients.
+For $ja$, reduction modulo $f$ gives $y=f\ell$, since $\gcd(b,f)=1$.
+After division by $f$ we obtain $e(j-x+\ell e)=f(\ell f+z)$.
+Thus $j-x=mf-\ell e$ and $z=me-\ell f$ for an integer $m$.
+If $\ell>0$, then $m>\ell$, giving $j-x\ge f$. If $\ell=0$,
+$j-x$ is a multiple of $f$ between $0$ and $j$. This proves the first claim.
+
+For $jb$ one has $y\equiv j\pmod f$ and $0\le y\le j<f$, so $y=j$.
+For $jc$, suppose $y>0$ and remove the $c$-terms, leaving
+$hc=xa+yb$ with $1\le h\le j$. Again $y=f\ell$ with $\ell\ge1$.
+Now $f(h-\ell f)=e(x-\ell e)$, so $x=\ell e+fs$ and $h=\ell f+es$
+for some integer $s$. If $s\ge0$, then $h\ge f$. If $s=-t<0$, then
+$\ell e\ge ft$ gives $\ell\ge t+1$ and $h\ge f+t(f-e)$. Both are impossible.
+\end{proof}
+
+\paragraph{The first row.}
+Take the $\alpha$-corner as origin and use basis vectors of lengths $b,c$
+along its sides. In these oblique coordinates the domain is
+$x,y\ge0$, $x+y\le k$, and the step $(-1,1)$ has length $a$.
+For $i\ge1$ and $r\ge0$ integral, let
+\[
+ P_{i,r}=\operatorname{conv}\{(i-1,r),(i,r),(i-1,r+1)\}.
+\]
+Suppose $k\le f$. Each target side is partitioned into complete tile edges
+by convexity. The side of length $kc$ contains a $c$-edge. Otherwise
+each edge contributes a $\gamma$ at one end. Neither endpoint of this
+side can receive one, and no internal junction can receive two.
+Removing all $c$-edges leaves length $hc$ with $0\le h<f$, so there is
+no $b$-edge on this side, even when $k=f$.
+
+The unique tile at the origin must therefore put $b$ on the $kb$-side.
+The remaining $(k-1)b$ is pure by Lemma~\ref{lem:short} if $k>1$.
+Each $b$-edge has endpoint angles $\alpha,\gamma$. Starting at the
+origin, each successive tile must start with $\alpha$ because its
+predecessor ends with $\gamma$. This forces $P_{1,0},\ldots,P_{k,0}$.
+\rigbreak
+\paragraph{Rows supported from below.}
+Call $P_{1,r},\ldots,P_{m,r}$ an \emph{anchored row} if all are present
+and either $r=0$ or the segment from $(0,r)$ to $(m,r)$ is covered
+by edges of tiles lying below its line. We allow a prefix of a longer row.
+The \emph{gap index} $i$ counts tiles to the left of $Y=(i,r)$.
+An \emph{internal gap} has $1\le i<m$. At such a junction the lower half of a
+small disk is already accounted for. The upper half contains corners
+$\gamma$ and $\alpha$ of the two row tiles. The remaining sector has
+angle $\beta$, between the rays of directions $(-1,1)$ and $(0,1)$.
+A single tile fills it. Its other two vertices are
+\[
+\begin{array}{lll}
+ \text{ordinary placement} & (i-1,r+1),       &(i,r+1),\\[2pt]
+ \text{reversed placement} & (i-f/e,r+f/e),   &(i,r+e/f).
+\end{array}
+\]
+Indeed the two incident lengths are $a,c$ and $c/a=f/e$.
+
+\begin{lemma}[Descent over anchored rows, \textsc{proved}]\label{lem:descent}
+In any tiling of $\Delta_k$, a gap of index $i<f$ in an anchored row
+cannot have the reversed placement.
+\end{lemma}
+\begin{proof}
+Suppose there is such a gap. Choose the smallest index $M$ among all of
+them at all heights, and let $r$ be the height of a row attaining it.
+All its earlier gaps are ordinary. Put
+\[
+ X_j=(M-j,r+j),\qquad 0\le j\le M.
+\]
+Call the sides $x+y<M+r$ and $x+y>M+r$ of this line the near and far
+sides, respectively. On the near side the tile $P_{M,r}$ supplies
+$X_0X_1$, of length $a$. On the far side the reversed tile starts
+its $c$-edge at $X_0$ along this same ray.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.04cm,font=\small]
+ \fill[teal!8] (0,0)--(4,0)--(3,1)--(0,1)--cycle;
+ \foreach \i in {0,1,2,3}{
+   \draw[black!65] (\i,0)--(\i+1,0)--(\i,1)--cycle;
+ }
+ \foreach \i in {0,1,2}{\draw[black!65] (\i,1)--(\i+1,1);}
+ \fill[orange!19] (4,0)--(1.66667,2.33333)--(4,0.42857)--cycle;
+ \draw[orange!75!black] (4,0)--(1.66667,2.33333)--(4,0.42857)--cycle;
+ \draw[very thick,orange!75!black] (4,0)--(1.66667,2.33333);
+ \draw[very thick,teal!70!black] (0,1)--(3,1);
+ \draw[thick] (0,0)--(0,2.6) node[above] {$x=0$};
+ \draw[->,dashed] (3,1)--(3.92,1);
+ \fill (3,1) circle(1.6pt) node[above right=1pt] {$X_1$};
+ \node[below] at (4,0) {$X_0$};
+ \node[left] at (0,1) {$L_1$};
+ \node[above right] at (1.69,2.29) {first far-side edge};
+ \node[below] at (1.6,0) {anchored row};
+ \node[align=left,anchor=west,text width=5.1cm] at (4.65,1.15)
+ {The dashed ray enters the reversed tile. An upper edge on the green
+ segment cannot extend past $X_1$.};
+\end{tikzpicture}
+
+{\small First step with $M=4$ and $f/e=7/3$, drawn in row coordinates.
+The local placement is hypothetical.}
+\end{center}
+
+\emph{Why the far side passes each point reached.}
+Suppose the near side has supplied consecutive $a$-edges up to $X_j$
+for some $1\le j\le M$. At every interior point of $X_0X_j$ other than
+the finitely many tile vertices, the near tile occupies one local
+half-disk. The opposite tile must have a collinear edge there. These
+far-side edges cover the segment by closure, and their relative interiors
+are disjoint because they lie on the same side. Since $M$ is an internal gap, $M+r<k$, so the open segment
+lies inside the target. The reversed tile supplies the first far-side edge from $X_0$.
+A different far-side edge extending through $X_0$ along the segment
+would overlap that tile on an open half-disk. An endpoint at $X_j$ would therefore partition $ja$
+into whole edges starting with $c$, contrary to Lemma~\ref{lem:short}.
+Thus $X_j$ is interior to a far-side edge. This need not be the original
+$c$-edge. For $j=M$ the extension passes into $x<0$, which is impossible.
+This already handles $M=1$.
+\rigbreak
+\emph{Why the next row is forced.}
+For $1\le j<M$, write $L_j=(0,r+j)$. We maintain both the near-side
+chain through $X_j$ and coverage of $L_jX_j$ from below. At $j=1$
+the latter follows from the $M-1$ ordinary gaps before the reversal.
+Their upper edges are precisely the required segment.
+
+As in the half-disk argument above, tile edges on the upper side cover
+$L_jX_j$. They cannot extend past $L_j$ because $x=0$ is an outer side.
+They cannot extend past $X_j$ either. The far-side tile spanning $X_j$
+occupies a local half-disk in $x+y>M+r$. The horizontal ray pointing
+right from $X_j$ enters the interior of this half-disk. An upper tile
+with a horizontal edge continuing along that ray would overlap it.
+
+Consequently $L_jX_j$ is partitioned above by \emph{whole} edges.
+Its length is $(M-j)b$, so all are $b$-edges. The available sector at
+$L_j$ between the positive horizontal and the outer side pointing up
+has angle $\alpha$. The first edge must begin with $\alpha$, and
+successive edges cannot meet with two obtuse angles. This forces
+\[
+           P_{1,r+j},\ldots,P_{M-j,r+j}.
+\]
+The last tile supplies the next near-side edge $X_jX_{j+1}$. This row
+is anchored, and each of its gap indices is smaller than $M$. By the
+global choice of $M$ all its gaps are ordinary, so they supply the
+lower coverage for $L_{j+1}X_{j+1}$ whenever $j+1<M$.
+
+These two steps reach $X_M$, where the far-side extension is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+The first row is anchored and all its gap indices are at most $k-1<f$.
+Lemma~\ref{lem:descent} forces the $k-1$ ordinary gap tiles. Together
+with the row these form the entire strip $0\le y\le1$ in the target.
+For $k>1$ the remaining closed region is $\Delta_{k-1}$ translated by
+$(0,1)$. No remaining tile can enter the strip's interior. Induction
+from $k=1$ proves the assertion.
+\end{proof}
+
+\paragraph{Scope of the argument.}
+Lemma~\ref{lem:descent} holds at every scale $k$. Only the internal
+gap index must be less than $f$, even in a longer anchored row.
+At index $f$ the identity $fa=ec$ allows both partitions to end at the
+same point. The proof no longer forces a crossing there. Also, the proof
+uses the actual side $x=0$ twice, to stop each row and to forbid the
+last extension. To apply rigidity to a region of a larger tiling one
+must first show that the region is a union of entire tiles. In particular,
+the extraction of a block in the isosceles target requires a separate
+argument.
+\rigbreak
+\subsection{A rhombus replacement}\label{sec:rhombus}
+
+From now on take the $\beta$-corner as origin. Use basis vectors of
+lengths $a$ and $c$ along its sides, in that order. The domain still has
+equation $x,y\ge0$, $x+y\le k$, but the step $(-1,1)$ now has length
+$b$. The ordinary grid has lines $x=i$, $y=j$ and $x+y=l$ at integral
+levels.
+
+\begin{proposition}[Nonuniqueness, \textsc{construction}]\label{prop:flip}
+If $k\ge e+f$, then $\Delta_k$ has a tiling different from the ordinary
+grid, even with half-turn pairing along interior $b$-edges.
+\end{proposition}
+\begin{proof}
+The coordinate rectangle $[0,f]\times[0,e]$ lies in the target. Its
+sides have equal Euclidean length $fa=ec$, so it is a rhombus. It consists
+of $ef$ unit cells, each split into two grid tiles by its $b$-diagonal.
+Reflect just those $2ef$ triangles across the rhombus diagonal through
+the origin. The map in these coordinates is
+\[
+             (x,y)\longmapsto (fy/e,ex/f).
+\]
+It exchanges the two equal side vectors and hence is a Euclidean
+reflection. It leaves the rhombus invariant. On its bottom edge $f$
+steps of length $a$ become $e$ steps of length $c$, so the tiling changes.
+Any unmatched subdivisions on the interface give allowed T-junctions.
+The interface follows only $a$- and $c$-edges. The $b$-diagonals inside
+the rhombus retain their half-turn partners, and exterior pairs are
+unchanged.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \foreach \u/\nx/\ny in {0/5/2,7.4/2/5}{
+  \begin{scope}[xshift=\u cm]
+  \begin{scope}[x={(0.46cm,0cm)},y={(0.6532cm,0.9465cm)}]
+  \foreach \i in {0,...,7}{
+    \draw[thin,gray!70] (0,\i)--(7-\i,\i) (\i,0)--(\i,7-\i) (\i,0)--(0,\i);
+  }
+  \draw[thick] (0,0)--(7,0)--(0,7)--cycle;
+  \fill[teal!9] (0,0)--(5,0)--(5,2)--(0,2)--cycle;
+  \foreach \i in {1,...,\nx}{
+    \foreach \j in {1,...,\ny}{
+      \pgfmathsetmacro{\xx}{5*\i/\nx}
+      \pgfmathsetmacro{\yy}{2*\j/\ny}
+      \pgfmathsetmacro{\xp}{5*(\i-1)/\nx}
+      \pgfmathsetmacro{\yp}{2*(\j-1)/\ny}
+      \draw[teal!75!black] (\xp,\yy)--(\xx,\yy)--(\xx,\yp)--cycle;
+    }
+  }
+  \draw[thick,teal!65!black] (0,0)--(5,0)--(5,2)--(0,2)--cycle;
+  \end{scope}
+  \end{scope}
+ }
+\end{tikzpicture}
+
+{\small The twenty tiles in the rhombus before and after reflection, with $(e,f,k)=(2,5,7)$.}
+\end{center}
+\rigbreak
+\subsection{Rigidity under half-turn pairing}\label{sec:pairing}
+
+An interior edge means a tile edge whose relative interior lies inside
+the target. We impose the following hypothesis on the tiling.
+\begin{quote}
+\textbf{(P)} For every interior $b$-edge the image of its tile by the
+half-turn about the midpoint of that edge is also a tile of the tiling.
+\end{quote}
+This requires an exact match of the entire edge and specifies the
+placement of its partner. No matching condition is imposed on the
+other two lengths.
+
+\begin{theorem}[Pairing, \textsc{conditional}]\label{thm:pairing}
+If $k<e+f$, every tiling of $\Delta_k$ satisfying \textup{(P)} is the
+ordinary grid.
+\end{theorem}
+
+\begin{proof}
+\emph{The unpaired tiles.}
+We use signed lengths in each line direction, as in the
+\href{https://github.com/ElVec1o/erdos_634_proof}{signed-direction method
+of Bonfioli}. Let $z$ have positive imaginary part, $|z|=1$ and
+$z+z^{-1}=e/f$. Its powers have distinct directions modulo sign.
+Indeed, otherwise $z$ would be a root of unity and $e/f$ a rational
+algebraic integer. Normalize the target so that its counterclockwise
+edge vectors are $k(c,bz^2,az^3)$, in cyclic order. In this frame the positive $x$- and $y$-steps at the $\beta$-corner
+are $-az^3$ and $c$. Up to rotation, the two cyclic orders of a
+counterclockwise tile have vector triples
+\[
+     H=(c,bz^2,az^3),\qquad K=(a,bz,cz^3).
+\]
+Both close by $z^2=(e/f)z-1$. Their first two vectors make a positive
+turn of less than $\pi$, and the two orders exhaust both orientations.
+
+Sum the signed lengths of counterclockwise tile edges separately in
+each unoriented direction, taking $z^j$ as positive in its line.
+Subdivision at all endpoints makes the interior contributions cancel
+and leaves the oriented target boundary. Each pair in \textup{(P)}
+already contributes zero in every direction. Since each tile has a
+single $b$-edge, these pairs are disjoint, and every remaining tile has
+its $b$-edge on the boundary.
+
+That edge follows the positive orientation of one of $1,z^2,z^3$.
+Thus the tile's triple is $z^j H$ or $z^j K$ for some integer $j$,
+with no minus sign. In particular every contribution of every unpaired
+tile is positive in its own direction. Only indices $0,2,3$ can occur,
+since every other boundary sum vanishes. Of the sets
+$\{j,j+2,j+3\}$ and $\{j,j+1,j+3\}$ only the first at $j=0$ qualifies.
+Consequently all unpaired tiles are translates of $H$. The sum in
+direction $2$ gives exactly $k$ of them. Their $b$-edges cover the side
+$x+y=k$ end to end and uniquely determine the ordinary boundary row.
+
+\emph{The remaining parallelograms.}
+Removing this row leaves the staircase
+\[
+ S_k=\bigcup_{\substack{i,j\ge0\ \mathrm{integers}\\i+j\le k-2}}
+                  [i,i+1]\times[j,j+1].
+\]
+For $k=1$ we are done. Otherwise each remaining pair is a parallelogram
+of side lengths $a,c$ with a $b$-diagonal. Every direction of a side
+of such a parallelogram occurs on the boundary of $S_k$. To see this,
+fix the direction and maximize a nonzero linear functional constant
+along it over all sides parallel to it. If the maximizing side has no
+boundary interval, take a point in its relative interior away from all
+vertices and the boundary. The adjacent parallelogram across that
+point has a side on the same line. Its opposite side has strictly larger
+value, a contradiction. This argument allows partial edge contacts.
+\rigbreak
+The staircase boundary has just the two coordinate directions. The pairs
+are therefore rectangles in our coordinates, with width and height
+either $(1,1)$ or $(f/e,e/f)$. The diagonal of length $b$ is unique since
+the basis angle $\beta$ is acute, and the difference of the two positive
+side vectors gives the shorter diagonal.
+
+\emph{Sections of the staircase.}
+Take horizontal and vertical lines away from all rectangle boundaries
+parallel to them and all integer levels. Each nonempty horizontal
+section begins at zero and has integral width $k-\lceil y\rceil$.
+If it meets $n$ rectangles of the second kind, its width is an integer
+plus $nf/e$, so $e\mid n$. When $n>0$ the width is at least $f$.
+Similarly, on a vertical section the number of rectangles of the
+second kind is a multiple of $f$. When positive their combined height
+is at least $e$.
+
+If a rectangle of the second kind exists, take such a vertical section
+through its interior. The highest rectangle of this kind on that section
+reaches height at least $e$. Through its interior choose a generic
+horizontal section at $y>e-1$. Then
+\[
+                   f\le k-\lceil y\rceil\le k-e,
+\]
+contrary to $k<e+f$. Thus all rectangles are unit cells. Generic sections
+in both directions begin at zero and consist of unit intervals, forcing
+all cell coordinates to be integral. The unique $b$-diagonal in each
+cell recovers the grid.
+\end{proof}
+
+\subsection{Sharp cases and the remaining interval}\label{sec:rigidity-gap}
+
+\begin{corollary}[Two classes, \textsc{proved}]\label{cor:two-classes}
+Among tilings whose counterclockwise triples are restricted to
+$\pm H,\pm K$ in the above normalization, rigidity holds exactly for
+$k<e+f$.
+\end{corollary}
+\begin{proof}
+In directions $2$ and $1$ the only edges are $b$-edges, belonging to
+$H$ and $K$, respectively, up to sign. On a maximal straight interior
+interval of such contacts the two sides are partitioned into steps
+of length $b$ from the same endpoint. Indeed every edge there has
+a full opposite covering by collinear edges, by finiteness and
+disjointness of interiors. The two unions therefore coincide, including
+their endpoints. The subdivisions agree. The class and opposite signs
+force the half-turn partner, giving \textup{(P)}.
+In Proposition~\ref{prop:flip} reflection exchanges the directions of
+the $a$- and $c$-axes. On complex vectors it acts by $w\mapsto
+-z^3\overline{w}$, and reversing the reflected boundary order gives
+$K$ up to sign and cyclic order. Thus the construction lies in the
+stated classes.
+\end{proof}
+
+\paragraph{Unrestricted tilings.}
+For $e=1$ the two unconditional bounds meet, so $\Delta_k$ is rigid
+exactly when $k\le f$. For $e>1$ the interval $f<k<f+e$
+remains \textsc{open} here. By Theorem~\ref{thm:pairing}, a nongrid
+example in that interval would have to violate \textup{(P)} somewhere.
+
+\rigbreak
+\paragraph{Computational checks (\textnormal{\scshape construction}, R11).}
+The audit used finite direction bands. We repeated selected counts
+and filled in the smaller scales in the table below. Here $[L,U]$ permits precisely the unoriented
+line directions $z^j$ with $L\le j\le U$, using the normalization of
+\S4.3. Each row represents a separate run for \emph{each} integer $k$
+listed. The two right columns give the numbers of solutions returned
+at a single scale in the indicated range.
+
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+$(e,f)$ & scales tested in $[0,3]$ & $k<e+f$ & $k=e+f$\\ \hline
+$(1,2)$ & $1,\ldots,3$ & 1 & 2\\
+$(1,3)$ & $1,\ldots,4$ & 1 & 2\\
+$(1,4)$ & $1,\ldots,5$ & 1 & 2\\
+$(2,3)$ & $1,\ldots,5$ & 1 & 2\\
+$(3,4)$ & $1,\ldots,7$ & 1 & 2\\
+$(2,5)$ & $1,\ldots,7$ & 1 & 2\\ \hline
+\end{tabular}
+\end{center}
+
+We also repeated eight wider tests. In $[-2,5]$ the triples $(e,f,k)$
+were $(1,2,2)$, $(1,2,3)$, $(1,3,3)$ and $(2,3,3)$. In $[-1,4]$ they were
+$(1,3,4)$, $(2,3,4)$, $(3,4,4)$ and $(3,4,5)$. The counts agreed with the same
+rule. In each series starting at $k=1$ the first different tiling
+returned was precisely the rhombus replacement.
+
+\paragraph{How to repeat the checks.}
+Run \texttt{python code/results/rigidity/run\_all.py} from the root,
+adding \texttt{--extended} for the wider tests. We used Python 3.12
+and OR-Tools 9.15.6755. The script \texttt{enumerate\_band.py} builds a
+pool of points by starting at a corner and taking all allowed signed
+tile steps that stay in the target. In the basis $(1,z)$ a common
+denominator puts the pool on a discrete lattice. For each permissible
+placement in this pool it introduces a Boolean variable. The constraints
+balance directed edge endpoints by point and line direction against
+the target boundary and require $k^2$ selected tiles.
+
+CP-SAT uses one worker, a 600-second limit per run and a stop after 50
+solutions. All 39 runs finished with status \texttt{OPTIMAL} in
+all-solutions mode. For every returned set we check inclusion, total
+area and pairwise separation exactly, and compare the actual vertex
+sets with the grid and, where applicable, the reflected construction.
+These comparisons check the examples. The enumeration has no independent
+proof trace for exhaustiveness and imposes a direction restriction.
+None of the proofs above uses the solver.
+
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

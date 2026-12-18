@@ -1,0 +1,435 @@
+% Compile twice with pdflatex, or include under a parent defining \TilingsMain.
+\ifdefined\TilingsMain
+  \newcommand{\breakEleven}{\ifdefined\TilingsReview\clearpage\fi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=28mm,headheight=14pt]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,tikz}
+  \usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+  \hypersetup{pdftitle={Computational methods and certificate formats (Section 11)},pdfauthor={}}
+  \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+  \ifdefined\pdftrailerid\pdftrailerid{}\fi
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newcommand{\breakEleven}{\clearpage}
+  \begin{document}
+  \setcounter{section}{10}
+  \pagestyle{myheadings}
+  \markright{\normalfont\small\textsc{Triangle tilings}\enspace / \enspace Section 11
+              \hfill\textit{Review draft}\qquad}
+  \raggedbottom
+\fi
+\section{Computational methods and certificate formats}\label{sec:methods}
+
+The computational claims have a common logical form. Specify an outer
+boundary, a set of required tiles and, where needed, a condition on an
+edge partition. Show that every tiling satisfying these premises would
+violate a local constraint. A proof file specifies where to look for
+the contradiction. The checker reconstructs the geometric alternatives
+there. The argument that a tiling would satisfy the premises is a
+separate part of the proof.
+
+\subsection{Coordinates, candidates and incidence balance}
+We work in the real basis $(1,z)$ with $z=(1+i\sqrt{63})/8$. Write
+$[u,v]$ for the determinant of two coordinate columns. The relations
+\[
+ 4z^2=z-4,\qquad \|x+yz\|^2=x^2+xy/4+y^2,\qquad
+ Z(k)=z^{k-3}
+\]
+allow exact calculations on rational coordinates. All directions here
+are unoriented lines unless a sign is specified. The lines of $Z(k)$
+are distinct since a root of unity $z$ would make $z+z^{-1}=1/4$ an
+algebraic integer. In this frame the outer vertices are
+$O=(0,0),B=(141,0),A=(48,180)$. The boundary directions in that
+order are $3,0,6$.
+
+\paragraph{Reconstructing a tile.}
+For a hand $h$, a starting index $j$, a sign $\sigma=\pm1$ and
+an initial vertex $p$, the three directed edges are
+$\sigma\ell_i Z(k_i)$ in counterclockwise order, with
+\[
+\begin{array}{c|c|c}
+ h&(k_0,k_1,k_2)&(\ell_0,\ell_1,\ell_2)\\ \hline
+ 0&(j,j+2,j+3)&(16,15,4)\\
+ 1&(j,j+1,j+3)&(4,15,16).
+\end{array}
+\]
+Closure follows by the quadratic relation for $z$. The oriented
+determinant of the first two edges is 60. The two cyclic orders give
+the two hands. Given an endpoint, a line index $k$ and whether an edge
+arrives or departs, choose its position $i$, hand and sign. Then
+$j=k-\delta_i$ is fixed by the row offset $\delta_i=k_i-j$, and one recovers $p$ by subtracting the steps
+preceding that endpoint. Thus there are twelve raw candidates.
+No assumption on distant indices is used. Alternatively, the indices
+propagate from the boundary across positive-length contacts. A path
+between tile interiors avoiding all vertices and crossing edges
+transversally shows that these contacts connect the tiling.
+
+\paragraph{Geometric filters.}
+A vertex lies in the target exactly when
+$y\ge0$, $180x\ge48y$ and $180x+93y\le180\cdot141$.
+Two counterclockwise triangles have disjoint interiors precisely when
+one has a directed edge $p q$ with $[q-p,r-p]\le0$ at every vertex $r$
+of the other. This is the separating-axis test for convex polygons.
+Equality permits T-junctions and shared sides. Integer bounding boxes
+can certify separation before this test.
+\breakEleven
+\begin{lemma}[Incidence rule, \textsc{proved}, G01]\label{lem:incidence}
+At every point of a line, the number of tile edges starting there on
+the line equals the number ending there after the reversed outer
+boundary is included.
+\end{lemma}
+\begin{proof}
+Subdivide at all vertices on the line. An elementary interval internal
+to the tiling occurs on opposite tile boundaries with opposite
+orientations. On the outside the reversed boundary supplies the
+opposite orientation. Sum the signed endpoints of these intervals.
+Each subdivision strictly inside an edge contributes once with each
+sign and disappears.
+\end{proof}
+Write $(p,k,w)$ for an incidence, with $w=+1$ for departure and $-1$
+for arrival. This sign is distinct from the vector sign $\sigma$.
+A single incidence needs an opposite one. If the reversed boundary
+already supplies it, the checker does not require another tile by
+this rule. Two distinct tiles with the same incidence need two
+opposite incidences when the boundary supplies none. The two responses
+must have different vector signs, since two edges with the same
+incidence and vector sign would occupy half-disks on the same side of
+a common open subsegment. A double rule may demand either sign.
+
+\paragraph{Additional filters in the bank proofs.}
+A tile vertex on the exterior must be a partition point. A full
+boundary edge passing it would occupy the available half-disk. On
+each leg, both distances from such a point to the ends must belong to
+$4\mathbb Z_{\ge0}+15\mathbb Z_{\ge0}$. On the base the checker
+permits the known subdivision for 61a, a superset for 61c at the
+right end. Required tiles rule out any actual intrusion.
+
+At an endpoint case the bank cut set is $\{0,4,\ldots,60\}$.
+For a crossing at $t$ it is
+\[
+ \{0,4,\ldots,t\}\ \cup\ \{t+15,t+19,\ldots,75\}.
+\]
+An edge running forward on the upper bank from within the prescribed
+interval must have both ends in the cut set and cannot contain $t$
+strictly inside it. If such an edge ends short of the end of the bank,
+the continuation must travel forward on that same bank. This
+strengthening follows from coverage on the opposite side by the grid
+and, for crossings, $PQR$. It is not imposed at an arbitrary vertex.
+
+\paragraph{Arithmetic limits.}
+The block and sector checks use rational arithmetic. The bank checkers
+store coordinates at scale $2^{72}$ and raise an assertion if the
+recurrence for $Z$ would require inexact division. Such a failure
+would abort verification. The short index loop identifying known
+seed triangles is used only to match specified coordinates. All
+responses to new obligations use the twelve-candidate construction.
+\breakEleven
+\subsection{Three certificate formats}
+\paragraph{Reverse unit propagation (\textnormal{\scshape certified} checks in \S6).}
+A compressed JSON file contains $[D,M,C,P]$. Here $D>0$ is an
+integer coordinate denominator. The first two entries of $M$ are
+null. Variable 1 denotes the boundary. For $i\ge2$ the record
+$M_i=[h,j,\sigma,[x,y]]$ identifies the tile starting at $(x/D,y/D)$.
+A positive literal $i$ asserts presence and $-i$ asserts absence.
+The checker reconstructs each named tile, tests its geometry and
+rejects duplicate vertex sets.
+
+The initial clauses $C$ are independently justified. They may require
+the boundary or a prescribed tile, require one of an exhaustive set
+of initial placements, forbid overlaps, or express an incidence
+obligation. For example, if tile $a$ requires one of $b,c$, the
+clause is $[-a,b,c]$. Its check regenerates candidates including ones
+absent from $M$. Every omitted possibility needs a permitted reason
+for rejection, such as overlap with the activating tile or violation
+of a boundary condition. Extra alternatives weaken a clause. The
+fourth-joint checker also permits double rules, conflicts with tiles
+forced under the contrary choice, and continuation of the partition
+described in \S6.3. Tests in a sector restrict named vertices to the
+specified disk. A response is not rejected merely for leaving it.
+
+Each step of $P$ has the form $[L,H]$, a proposed clause and a list
+of zero-based clause indices. Set the literals of $L$ false and
+inspect the indicated earlier clauses in order. A unit clause forces
+its remaining literal. A satisfied hint can be skipped. An empty
+residual clause gives the required conflict. The checker rejects an
+unresolved nonunit hint and requires a conflict before appending $L$.
+The last derived clause must be empty. This proves unsatisfiability
+by induction on the list.
+
+\paragraph{Example from \texttt{ct112.cert.gz}.}
+This is the width-five trapezoid at $u=12$. Clause 0 is $[1]$
+and clause 2 is $[3,5,4,6,-1]$. The first step proposes
+$[5,3,4,6]$ with hints $[0,2]$. Making all four literals false
+forces variable 1 by the first hint and then falsifies clause 2.
+This step checks a Boolean consequence. It is the geometric check
+of clause 2 that accounts for the allowed alternatives.
+
+\paragraph{Scope of the format.}
+Restricted orientation checks also use RUP. In the five-class test
+the allowed shapes come from the specified mask. Successive passes
+intersect the vertex pool with sets reachable by increasing a generic
+linear functional from its minimum corner. At a tile vertex other
+than that minimum there is a decreasing edge in the local fan.
+If a spanning edge makes a straight angle, one of its directions
+decreases the functional and one must justify a whole step. We
+address this detail below.
+\breakEleven
+At a T-junction the fan on the subdivided side supplies both
+opposite rays along the spanning edge, each starting a whole tile
+edge at the junction. One decreases the functional. At an ordinary
+interior vertex all successive angular gaps are less than $\pi$.
+On a straight boundary the two opposite rays again suffice, and
+at a nonminimum corner convexity gives a decreasing side.
+Strict descent terminates at the minimum by finiteness. Reversing
+the path proves reachability, and induction permits intersection of
+the pools. This filter uses the specified classes. It is absent from
+the unrestricted response generation in \S\S9--10.
+
+\paragraph{Incidence trees.}
+In \texttt{crossing-words/trees/} a gzip stream expands to a JSON
+list of pairs $[M,W]$. Each table row is
+$[\mathrm{id},h,j,\sigma,x,y]$ with starting vertex
+$(x,y)/2^{38}$. IDs are local to the table. The other member $W$
+lists pairs $[\text{word},\text{integer stream}]$. The file stem
+\texttt{a12}, for example, fixes ending 61a and crossing start 12.
+The stems \texttt{a0} and \texttt{c0} use the two endpoint seeds.
+A node is encoded in preorder as
+\[
+ [i,j,\tau,s,m]\quad
+       (v_1,\text{subtree}_1)\ \cdots\ (v_m,\text{subtree}_m).
+\]
+Here $i,j$ are tile IDs. On tile $i$, tag $2r$ selects departure
+on directed edge $r$ and $2r+1$ selects arrival, $0\le r<3$.
+For a single response $j=-1,s=0$. Otherwise tile $j$ must carry
+the same incidence, and $s\in\{-1,1\}$ specifies the required
+vector sign. Both activating tiles must already be present.
+The checker reconstructs the survivors after boundary, bank and
+overlap tests. It rejects a demand already satisfied by an existing
+response. It removes each named child from the candidate set,
+recurses with that tile added, then restores the parent state.
+The set must be exhausted exactly and the stream consumed in full.
+A zero-child leaf certifies impossibility only if the admissible set
+is empty. Induction proves that the initial word has no extension.
+
+\paragraph{A tree fragment.}
+Open the tree archive \texttt{a12.json.gz}. The proof of
+\texttt{aaabaaaaaaaac} begins with $[737,-1,0,0,2]$. Tile 737 requires a response at
+its first departure. The children are 730 and 734. The first branch
+requires 1196, 1691 and 1734 in turn. Its leaf $[1734,-1,2,0,0]$
+has no reply. This checks only one of the two branches. The second
+subtree must independently fail before the root is certified.
+
+\paragraph{Why a dictionary is sufficient.}
+The integer table names pieces mentioned in the proof. If a valid
+reply has no dictionary entry, a tree cannot enumerate all children.
+The rule format below likewise demands that every reply be discharged.
+Completeness comes from reconstructing the geometry, independently
+of which pieces the search recorded.
+\breakEleven
+\paragraph{Reusable contradictions.}
+The \texttt{rules/} files use the same outer container and tile rows.
+Each proof resets a list of rules. With fixed seed $S$, a rule
+asserts that no tiling contains $S\cup E$, where $E$ is a finite
+set of additional tiles. Its stream is
+\[
+ i,j,\tau,s,\ n,\ e_1,\ldots,e_n,\ m,\
+                 v_1,r_1,\ldots,v_m,r_m .
+\]
+The first four entries select the same obligation as in a tree.
+The next $n$ IDs form $E$. Each activating tile must be in $S\cup E$.
+For every admissible response $v$ the checker requires a reference
+to a strictly earlier rule $r$ satisfying
+\[
+                         E_r\subseteq E\cup\{v\}.
+\]
+It tests the inclusion on actual tiles. In particular a candidate
+already in $E$ is not rejected for overlapping itself. If there are
+no replies, no reference is necessary. Otherwise, in any hypothetical
+tiling containing $S\cup E$, some response would occur and contradict
+its referenced rule. This proves soundness by induction on the
+zero-based rule index. The final set must be contained in the
+additional tiles authorized by the word. Intermediate sets may
+contain auxiliary tiles that are never assumed at the root.
+
+\paragraph{An actual rule.}
+For \texttt{aaabccc} in the rules file at $t=12$, rule 7 uses
+$(1667,-1,4,0)$ and
+\[
+ E_7=\{302,1667,781,749,1308,820\}.
+\]
+It lists $(3214,3),(3218,4),(3221,5),(3223,6)$. For instance
+$E_3$ replaces 1667 in $E_7$ by 3214, so
+$E_3\subseteq E_7\cup\{3214\}$. The same inclusion holds for
+the other three responses. Rules 3 through 6 have empty response
+sets. The entire exclusion takes 3,373 rules.
+
+\paragraph{Partial assignments at 44.}
+In \texttt{start-44/rules.json.gz} the word field becomes a mask
+on the twelve gaps in \S10. Each character is \texttt{0},
+\texttt{1} or a dash for unspecified. The ten bank tiles are
+authorized in every proof. The final rule may use these tiles and
+only the gap choices named by the mask. For the seven exclusions
+the checker also reads back the gap choices actually present in
+the last rule. Each must agree with its one-bit mask. This prevents
+an exclusion from tacitly fixing another gap.
+
+\paragraph{Failure semantics.}
+A missed child, forward reference, failed exact division or interrupted
+run yields no verified exclusion. A search window or node budget
+can affect which traces are found. Neither limits the response set
+of an accepted proof.
+\breakEleven
+\subsection{Witnesses, coverage and area}
+\paragraph{Exact witnesses (\textnormal{\scshape construction}).}
+The six files in \texttt{origin-61} contain a scale of 256 and ordered
+triples of integer coordinate pairs. The checker orders each triangle
+counterclockwise and checks the side lengths, orientation, containment,
+separation, prescribed tiles and bank lengths. It compares endings
+by actual vertex sets. The four triple obstructions are checked in
+two ways, by twelve incoming placements and by the determinants in
+O12. For the endpoint examples the program checks the limiting
+horizontal line. The proof that this line prevents completion is
+Proposition~8.5.
+
+The \texttt{start-44} patch archive is a dictionary from twelve-bit
+strings, retaining leading zeros, or the key \texttt{original}, to
+lists of the six-integer tile rows above. Position in the list,
+starting at zero, is the index used by the obstruction table.
+The first integer of a row is a generator ID. These two conventions
+must be kept distinct.
+
+\begin{lemma}[Component test, \textsc{proved}, G02]
+If a collection of whole tiles extends to a tiling, every connected
+component of the open unfilled region has integral area in tile units.
+\end{lemma}
+\begin{proof}
+The interior of any remaining tile is connected and disjoint from
+the placed closed triangles. It lies in one component. The remaining
+tile interiors cover the unfilled region up to finitely many segments
+of area zero. Add their areas in each component separately.
+\end{proof}
+A tile has coordinate determinant 60 and Euclidean area
+$60\sqrt{63}/16$. The target determinant is $141\cdot180=25380$.
+For a counterclockwise walk on integer coordinates at scale $s$
+the signed area in tile units is therefore
+\[
+                       \frac{\sum_i[p_i,p_{i+1}]}{60s^2}.
+\]
+The code subtracts tile boundaries from the target boundary,
+splits collinear edges at all endpoints, cancels opposite intervals
+and splits remaining contacts at vertices. At a junction it follows
+the first outgoing edge clockwise from the reversed incoming ray,
+keeping the free sector to the left. It checks that the successor
+map permutes the remaining directed segments and sums the resulting
+walks. A nonpositive walk aborts this procedure. In particular
+the implementation does not assign holes to surrounding components.
+For the reported masks and patches a single positive walk remains,
+with area $423$ minus the number of placed tiles.
+
+\paragraph{Control.}
+The tile with vertices $(31/4,0),(47/4,0),(4,15)$ gives two free
+areas $31/16$ and $6721/16$, summing to 422. It exercises a case
+in which the total passes and the component test fails. The area
+test is run on the listed configurations, not at every node of
+the incidence search.
+\breakEleven
+\subsection{Replaying the evidence}
+The repository pairs a directory in \texttt{code/results/} with the
+same name in \texttt{certificates/}. From the root run
+\begin{verbatim}
+python -I -S code/results/forced-block/run_all.py
+python -I -S code/results/origin-61/run_all.py
+python -I -S code/results/crossing-words/run_all.py --export
+python -I -S code/results/start-44/run_all.py --export
+\end{verbatim}
+Appendix C lists the five additional groups. These four need only the Python standard library. Assertions
+must be enabled. Each command checks SHA-256 manifests for its code
+and evidence, including shared modules. A hash tests file identity.
+The geometric and logical checks supply the mathematical content.
+A single command checks its own inputs and takes the earlier
+reductions as premises. For example, the last command fixes the
+word at 44. To verify its uniqueness also run the preceding command.
+
+\begin{center}
+\begin{tabular}{lrl}
+\hline
+Group & Files of evidence & Main check\\ \hline
+\texttt{forced-block} & 48 & RUP and sector geometry\\
+\texttt{origin-61} & 6 & Patches, chords and triples\\
+\texttt{crossing-words} & 27 & 16 tree files and 11 rule files\\
+\texttt{start-44} & 2 & Seven proofs and 33 patches\\ \hline
+\end{tabular}
+\end{center}
+In the first group 27 files cover the trapezoid and initial grid
+tests, 14 the further end and corner tests, six the short corner
+starts and one the fourth joint. The two optional exports create
+tables under \texttt{generated/}. Use \texttt{survivors.csv} for
+the final word list, \texttt{blocked-rhombi.csv} for attempted
+replacements and \texttt{patches.csv} for areas and interruptions.
+The other tables distinguish the tree pass from the combined counts.
+The \S4 regression suite is separate and uses OR-Tools.
+
+\paragraph{Negative controls.}
+The fourth-joint run rejects five individual replacements of required
+clauses, a broken final step, an invented unit and a repeated
+activator. The tree run tries five mutations including a missing
+branch and an invalid tag. The rule run tries six, including a
+forward reference and an omitted discharge. For each of the seven
+gap proofs the checker removes the tested bit or truncates the proof,
+giving fourteen further rejections. These are regression tests of
+specific inputs. They cannot establish correctness of the checkers.
+
+\paragraph{Discovery.}
+The optional C\# search programs use windows, priorities and finite
+budgets. They can propose traces and local configurations. No search
+binary or saved solver state is loaded during verification. The
+witness checks are exact even when the search that supplied a
+witness was incomplete.
+\breakEleven
+\subsection{Run measurements and limits of verification}
+The following are single local runs of the four commands in \S11.4
+with CPython 3.12.10 on Windows, on an Intel Core i7-10750H. The
+commands ran sequentially. Wall times start inside the Python runner
+before the manifests are read and include the listed exports.
+Peak working set is the largest process peak observed by polling
+every 50 milliseconds, rounded to the nearest MiB. Short-lived
+allocations at exit may be missed.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Group & Compressed bytes & Seconds & Peak MiB\\ \hline
+\texttt{forced-block} & 235,903 & 2.96 & 20\\
+\texttt{origin-61} & 5,991 & 0.36 & 20\\
+\texttt{crossing-words} & 6,092,333 & 26.62 & 260\\
+\texttt{start-44} & 363,615 & 8.49 & 100\\ \hline
+\end{tabular}
+\end{center}
+
+These are verification costs. They do not estimate the cost of
+finding the traces, eliminating another word or deciding the target.
+The byte counts include only the compressed proof and witness files
+in the four groups shown. Code, manifests and generated tables are excluded.
+
+\paragraph{Which assumptions reach each check?}
+The block tests invoke selection and the opposite starting ray.
+Endpoint 61a uses the fourth joint, whereas a crossing uses the
+isolated rhombus replacement. The two direct endpoint checks use
+different seeds. The crossing check uses the representative with
+the eight-tile 61a rhombus and the cap. The gap proofs use the ten
+additional bank tiles of the word at 44. The patch obstructions
+require still more tiles and are never fed back as contradictions
+of the word or of a gap assignment.
+
+\paragraph{What a successful run says.}
+The replay verifies the listed finite implications under their
+geometric premises. It neither supplies an expert review of the
+written reductions nor formalizes them in a proof assistant.
+In particular, the survival of a word means that these files give
+no exclusion of it. The partial configurations in \S10 illustrate
+why even substantial local coverage does not settle existence.
+
+\ifdefined\TilingsMain\else\expandafter\enddocument\fi

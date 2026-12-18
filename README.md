@@ -1,0 +1,52 @@
+# On tiling the (141,192,192) triangle with 423 copies of the (4,15,16) triangle: partial results related to Erdős Problem #634
+
+**J.J.Tébar** · [Download the preprint (PDF)](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/download/v0.5.0-review/Erdos_634_Tebar_Review_05.pdf) · [Release and source archive](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.5.0-review)
+
+**Review draft 5 · 18 December 2026 · The tiling question remains open.** Read the [LaTeX draft](report/main.tex), [claim register](docs/claims.csv) and [corrections](reviews/corrections.md). The geometry awaits expert review. Lean checks the short-length lemma and selected arithmetic steps.
+
+## Two questions
+
+When must a triangle tiled by smaller copies of itself have the ordinary grid? For coprime integers $0<e<f$, take the tile with sides $ef,f^2-e^2,f^2$. The ordinary grid divides each side into $k$ equal parts and draws parallels to the sides. It is unique at each integer scale $1\le k\le f$. A rhombus replacement gives a different tiling at every $k\ge e+f$. In the gap, we prove uniqueness under a half-turn pairing hypothesis.
+
+The second question concerns a different target. Can the isosceles triangle $T_3(1,4)$ with sides $141,192,192$ be tiled by congruent triangles of sides $4,15,16$? The area ratio is $47\cdot3^2=423$. Reflections and T-junctions are allowed. A tiling would establish that 423 is attainable. Excluding this pair alone would leave other possible shapes to address. [Erdős Problem #634](https://www.erdosproblems.com/634) asks which counts are attainable across all triangles.
+
+## Results and limits
+
+| Topic | Status | What follows |
+|---|---|---|
+| Similar enlargements | PROVED · CONSTRUCTION | The two bounds meet for $e=1$. |
+| Half-turn pairing | CONDITIONAL | Below $e+f$, a different tiling must violate pairing along an interior edge of length $f^2-e^2$. |
+| Local geometry | CERTIFIED · CONSTRUCTION | Four regular apex steps are sharp. Strips show that a fifth tile starting at the small angle need not force four base edges of length 15. |
+| Boundary reduction | PROVED · CERTIFIED | Geometry forces three base edges of length 15. Thirteen certificates give the 16-tile block. Eight origins survive. |
+| Orientation classes | CERTIFIED · CONDITIONAL | At least six classes are required. The reductions exclude 50 of 57 six-class sets up to reflection. |
+| Origin 61 | PROVED · CONDITIONAL · OPEN | The two endings are equivalent for crossings. For endpoints we have a one-way reduction. Checked traces leave 103 crossing and 200 endpoint sequences. |
+| Crossing start 44 | CERTIFIED · CONSTRUCTION | Seven more tiles are forced. Each of 32 gap assignments has a local example that fails to extend. Other fillings may exist. |
+
+**PROVED** denotes a written proof awaiting expert review. **CERTIFIED** denotes a finite check under stated inputs. **CONSTRUCTION** gives a verified example. **CONDITIONAL** flags an additional assumption or reduction. **OPEN** marks an unresolved question. **NEGATIVE** records an incomplete search. The register gives one status per claim and lists its dependencies.
+
+## Read and reproduce
+
+Use CPython 3.12 without optimization. The default run is offline and uses only the standard library.
+
+~~~sh
+python -I -S run_all.py --export
+pdflatex -halt-on-error report/main.tex
+pdflatex -halt-on-error report/main.tex
+~~~
+
+The first command verifies nine groups, then rebuilds unit propagation in 184 proofs. In two draft 4 runs the Python checks took 123 and 217 seconds. Runtime depends on hardware and system load. Omit `--export` to skip the derived tables. See [verification](docs/verification.md) for individual commands, optional OR-Tools, Lean and catalogue regeneration.
+
+* [Report](report/main.tex) includes [local geometry](report/sections/05-local.tex), [orientation classes](report/sections/07-classes.tex), computational methods and six appendices.
+* [Claim register](docs/claims.csv) lists 85 results, limits and questions in dependency order. [Proof inventory](docs/manifest.csv) maps replay groups to files.
+* `code/results/` contains the individual runners. `certificates/` holds compressed proof inputs. The constructions are rebuilt from integer templates.
+* [Lean project](lean/README.md) and [boundary arithmetic](code/lean/Boundary423.lean) describe the formal subset. See the [audit](reviews/audit.md) and [release checklist](docs/release.md).
+
+The compiled preprint is attached to the GitHub prerelease. The source archive includes the code, Lean files and proof inputs. The [axiom audit](code/lean/audit.py) runs the ten Lake checks and the five standalone checks together after the Lake build.
+
+## Reviewing the work
+
+The first priority is the geometric argument in Lemma 6.1 and Proposition 6.2. These supply the alternatives used before the thirteen trapezoid certificates. The five-class exclusion D04 can be checked independently of this reduction. For corrections, please open an issue identifying the claim, page or proof file and the specific step in question.
+
+## Citation and reuse
+
+Cite J.J.Tébar, the title, review draft 5 (v0.5.0-review), 18 December 2026 and the claim IDs used. See [CITATION.cff](CITATION.cff). The [license](LICENSE) covers original code under MIT and original text, figures, data and certificates under CC BY 4.0.
