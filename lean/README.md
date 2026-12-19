@@ -32,6 +32,6 @@ The proofs in `ShortLengths.lean` follow the written proof of Lemma 4.2
 
 ## Geometry and remaining scope
 
-This Lake package supplies the arithmetic used by the [geometry modules](../code/lean/geometry/). Follow the [full audit instructions](../docs/verification.md#lean) to check Theorem 4.1 over the reals and the conditional block results. Running Lake alone checks only this package.
+This Lake package supplies the arithmetic used by the [geometry modules](../code/lean/geometry/). Follow the [full audit instructions](../docs/verification.md#lean) to check Theorem 4.1 over the reals and the eight-offset theorem. Running Lake alone checks only this package.
 
-The selected-run geometry and the certificate exclusions remain inputs to the block reduction. The chord obstruction still uses a written geometric argument. The Python checkers for Sections 5–10 are separate from the Lean proofs.
+The geometry audit now includes the derivation of the selected run and both families of exclusion certificates. The chord obstruction still uses a written geometric argument. The Python checkers for Sections 5–10 remain available separately.

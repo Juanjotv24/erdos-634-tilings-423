@@ -6,9 +6,9 @@ authors:
   - family-names: "Tébar"
     given-names: "J.J."
 repository-code: "https://github.com/Juanjotv24/erdos-634-tilings-423"
-url: "https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.6.0-review"
+url: "https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.7.0-review"
 date-released: 2026-12-19
-version: "0.6.0-review"
+version: "0.7.0-review"
 license:
   - MIT
   - CC-BY-4.0

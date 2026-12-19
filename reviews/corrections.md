@@ -35,3 +35,8 @@ The Lean workflow keeps the standalone file outside Lake and checks all fifteen 
 ## Draft 6 formalization
 
 The old description of Lean as arithmetic only is superseded. R05 now has a proof over the reals in the specified chart. B01 and B04 have a formal growth and inventory argument after selection. B03 and B05 still need the external exclusions as inputs. D01 has a formal finite reduction given its nine covering conditions. See [Appendix G](../report/appendices/G-lean.tex). No earlier audit is attributed to the new Lean modules.
+
+
+## Draft 7 formalization
+
+The selection and certificate assumptions described in the draft 6 entry have now been discharged for the stated target. See [EightOffsets.lean](../code/lean/geometry/EightOffsets.lean). The eight origins are necessary alternatives for a selected block. No origin among these eight has been proved realizable or excluded here. Earlier audits do not cover the new Lean proofs.

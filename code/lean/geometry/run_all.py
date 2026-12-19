@@ -17,6 +17,7 @@ for row in (root/"SHA256.txt").read_text(encoding="ascii").splitlines():
     if hashlib.sha256((root/filename).read_bytes()).hexdigest() != expected:
         raise ValueError(filename)
 paths = [build]
+checked = set()
 def check(name, count=0):
     source = name + ".lean"
     out = subprocess.run(["lean", "-o", str(build/(name+".olean")), source],
@@ -33,6 +34,7 @@ def check(name, count=0):
     for k,items in reports:
         if {s.strip() for s in items.split(",") if s.strip()} - {"propext", "Classical.choice", "Quot.sound"}:
             raise ValueError(k)
+    checked.add(name)
     print("OK", source, flush=True)
 
 for module in ["Banks","Descent","GeoGerms","PolyEdges","EdgeCover","EdgeEnds","FullSide","EdgeWalk","BankGeometry","GridFrame","PolyDescent","TriangleCover","GridTiles","GridSupply","ConcreteRows","Exhaustion"]:
@@ -55,6 +57,43 @@ for module in ["Selection", "Growth", "Origins", "BlockGate", "BlockDirection", 
 check("AuditBlock", 56)
 check("MinimumClasses", 5)
 print("Core audit passed (297 axiom reports).")
+import sys
+import graphlib
+
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(root))
+import make_logic, make_geo, grid_logic, grid_geo
+
+def regenerate(prefix, raw, geo):
+    count=[0,0,0]
+    for u in raw.origins:
+        _,ts,cs,pf=raw.read(u)
+        count=[x+len(y) for x,y in zip(count,[ts[2:],cs,pf])]
+        for label,fun in [('Logic',raw.logic),('Geo',geo.geometry)]:
+            path=root/f'{prefix}{label}{u}.lean'
+            if path.read_bytes()!=fun(u).encode():
+                raise ValueError(path)
+    print(prefix or 'Trap', len(raw.origins),'traces, tile records, clauses and RUP steps:',count,flush=True)
+
+regenerate('',make_logic,make_geo)
+regenerate('Grid',grid_logic,grid_geo)
+audits={'Audit04':63,'Audit05':89,'Audit06':65}
+graph={}
+def require(name):
+    if name in graph:
+        return
+    src=(root/(name+'.lean')).read_text(encoding='utf8')
+    graph[name]=re.findall(r'^import (\w+)',src,re.M)
+    for dep in graph[name]:
+        require(dep)
+for name in audits:
+    require(name)
+
+for name in graphlib.TopologicalSorter(graph).static_order():
+    if name not in checked:
+        check(name, audits.get(name, 0))
+print("Offset audit passed (217 axiom reports).")
+
 if args.project:
     project = args.project.resolve()
     lib = project / ".lake/build/lib/lean"
@@ -67,6 +106,6 @@ if args.project:
     check("RealMetricFree", 2)
     check("RealAngles", 4)
     check("RealRigidity", 3)
-    print("Geometry audit passed (309 axiom reports including the real specialization).")
+    print("Geometry audit passed (526 axiom reports including the real specialization).")
 else:
     print("Use --project for the optional Mathlib bridge.")

@@ -1,10 +1,12 @@
 # On tiling the (141,192,192) triangle with 423 copies of the (4,15,16) triangle: partial results related to Erdős Problem #634
 
-**J.J.Tébar** · [Download the preprint (PDF)](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/download/v0.6.0-review/Erdos_634_Tebar_Review_06.pdf) · [Release and source archive](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.6.0-review)
+**J.J.Tébar** · [Download the preprint (PDF)](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/download/v0.7.0-review/Erdos_634_Tebar_Review_07.pdf) · [Release and source archive](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.7.0-review)
 
-**Review draft 6 · 19 December 2026 · The tiling question remains open.** Read the [LaTeX draft](report/main.tex), [claim register](docs/claims.csv) and [corrections](reviews/corrections.md). Expert review is welcome.
+**Review draft 7 · 19 December 2026 · The tiling question remains open.** Read the [LaTeX draft](report/main.tex), [claim register](docs/claims.csv) and [corrections](reviews/corrections.md). Expert review is welcome.
 
-**New in draft 6.** [Theorem 4.1 in Lean](code/lean/geometry/RealRigidity.lean) proves rigidity for every coprime pair in the family through $k=f$, including the endpoint. [The block proof](code/lean/geometry/Block423.lean) now derives growth and the base inventory from a selected run with local boundary data. Extracting those data from an arbitrary tiling and verifying the exclusion certificates in Lean remain open tasks. [Formalization guide](docs/verification.md#lean) · [Scope and proof map](report/appendices/G-lean.tex).
+**New in draft 7.** Lean now proves that every such dissection admits a reading of the base with a 16-tile grid starting at one of **16, 31, 46, 61, 65, 69, 73, 77**. The [formal theorem](code/lean/geometry/EightOffsets.lean) starts from the dissection and checks both families of exclusions. All eight candidates remain open. The [grid rigidity theorem](code/lean/geometry/RealRigidity.lean) is also formalized.
+
+[Proof map](code/lean/geometry/block.md) · [Verification guide](docs/verification.md#lean) · [Standalone Lean package](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/download/v0.7.0-review/Block06.zip)
 
 ## Two questions
 
@@ -19,7 +21,7 @@ The second question concerns a different target. Can the isosceles triangle $T_3
 | Similar enlargements | PROVED · CONSTRUCTION | Lean checks grid uniqueness through $k=f$. The two bounds meet for $e=1$. |
 | Half-turn pairing | CONDITIONAL | Below $e+f$, a different tiling must violate pairing along an interior edge of length $f^2-e^2$. |
 | Local geometry | CERTIFIED · CONSTRUCTION | Four regular apex steps are sharp. Strips show that a fifth tile starting at the small angle need not force four base edges of length 15. |
-| Boundary reduction | PROVED · CERTIFIED | Geometry forces three base edges of length 15. Thirteen certificates give the 16-tile block. Eight origins survive. |
+| Boundary reduction | PROVED · CERTIFIED | Lean derives the base inventory and checks 13 trapezoid and 21 grid exclusions. A selected block has one of eight offsets. |
 | Orientation classes | CERTIFIED · CONDITIONAL | At least six classes are required. The reductions exclude 50 of 57 six-class sets up to reflection. |
 | Origin 61 | PROVED · CONDITIONAL · OPEN | The two endings are equivalent for crossings. For endpoints we have a one-way reduction. Checked traces leave 103 crossing and 200 endpoint sequences. |
 | Crossing start 44 | CERTIFIED · CONSTRUCTION | Seven more tiles are forced. Each of 32 gap assignments has a local example that fails to extend. Other fillings may exist. |
@@ -52,8 +54,8 @@ python -I -S code/lean/geometry/run_all.py --project lean
 
 ## Reviewing the work
 
-The first priority is the geometric argument in Lemma 6.1 and Proposition 6.2. These supply the alternatives used before the thirteen trapezoid certificates. The five-class exclusion D04 can be checked independently of this reduction. For corrections, please open an issue identifying the claim, page or proof file and the specific step in question.
+Please review how [Dissection423 and AtOffset](code/lean/geometry/FromTiling.lean) encode the target and the directed base, and how the geometric model supplies the [incidence rules](code/lean/geometry/TrapezoidBlock.lean). The five-class exclusion D04 can be checked independently of this reduction. For corrections, please open an issue identifying the claim, page or proof file and the specific step in question.
 
 ## Citation and reuse
 
-Cite J.J.Tébar, the title, review draft 6 (v0.6.0-review), 19 December 2026 and the claim IDs used. See [CITATION.cff](CITATION.cff). The [license](LICENSE) covers original code under MIT and original text, figures, data and certificates under CC BY 4.0.
+Cite J.J.Tébar, the title, review draft 7 (v0.7.0-review), 19 December 2026 and the claim IDs used. See [CITATION.cff](CITATION.cff). The [license](LICENSE) covers original code under MIT and original text, figures, data and certificates under CC BY 4.0.

@@ -5,7 +5,7 @@ permissions:
 jobs:
   proofs:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -15,6 +15,6 @@ jobs:
           use-mathlib-cache: 'true'
       - name: Check all fifteen axiom reports
         run: python3 -I -S code/lean/audit.py
-      - name: Check rigidity, block growth and finite class reductions
+      - name: Check rigidity, the eight offsets and finite class reductions
         working-directory: lean
         run: python3 -I -S ../code/lean/geometry/run_all.py --project .

@@ -62,11 +62,11 @@ certificate. The five-class exclusion D04 is independent of them.
 
 \paragraph{Scope of formal checking.}
 Lean checks Theorem 4.1 over the reals, including the boundary
-case $k=f$. It also checks the growth and inventory in \S6 from
-local data for a selected run, as well as the finite part of D01.
-The passage from an arbitrary tiling to those local data and the
-geometric soundness of the certificate checkers remain outside
-the formal proof. Appendix G records the precise scope. The AI
+case $k=f$. For the isosceles target it derives the selected block
+and the eight offsets from a dissection, including the geometric
+and propositional checks on the certificates of B02 and B05.
+It also checks the finite part of D01. Appendix G records the
+precise scope. The AI
 reviews of earlier drafts do not cover the new formalization.
 A second algorithm in this release rebuilds unit propagation from
 unordered support sets. Both implementations come from the same

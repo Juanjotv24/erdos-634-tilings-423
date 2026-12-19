@@ -1,8 +1,10 @@
 # The forced block in Section 6
 
-See [Block423.lean](Block423.lean) and the [build instructions](../../../docs/verification.md#lean).
+[EightOffsets.lean](EightOffsets.lean) proves `Trace423.eight_offsets` and `Trace423.eight_selected` from `Forced.Dissection423`. The latter keeps the selected run, the base inventory and the opposite-bank restriction in the same chart. See the [build instructions](../../../docs/verification.md#lean).
 
-## Results and dependencies
+The choice of starting point and base direction is existential. The theorem leaves the eight origins open and does not constrain every other grid in the same dissection.
+
+## Intermediate lemmas in Block423.lean
 
 All three theorems use the local data `Scene`, `Selected` and `Block.Base`
 described below. The conclusions concern literal tile membership.
@@ -13,8 +15,7 @@ described below. The conclusions concern literal tile membership.
 | `forcedH4` | All ten direct and six inverse placements of H(4) | Trapezoid exclusion at the chosen origin if it is in the list of 13 |
 | `eightOrigins` | H(4) and origin in {16,31,46,61,65,69,73,77} | Previous exclusion and grid exclusion if the origin is in the list of 21 |
 
-The lists and arithmetic are checked in Lean. The exclusion inputs are explicit
-implications, not Lean replays of the external incidence or RUP certificates.
+The proofs below supply all these inputs from a dissection.
 The growth proof needs no restriction on edge directions. It does not assert
 that every possible word returned by an auxiliary partition is realized.
 
@@ -61,14 +62,12 @@ with nonnegative i,j and j<r. `GridH L w` is the case s=r=w.
    inverse tile. `Block423` derives the first direct tile and combines these
    facts with the finite inventory and origin checks.
 
-## Remaining formalization
+## From an arbitrary dissection to eight offsets
 
-Derive the local assumptions simultaneously from an arbitrary tiling of the
-actual target. In particular, connect the separate word-selection lemma
-`Selection.selected` to the boundary geometry, derive the opposite bank
-from coverage rather than taking its side intervals as input, and transport
-the oriented coordinates and the inventory. Then connect the external
-exclusions to these precise predicates. A useful next step is a boundary
-walk on the left side of x=0, with tangential coordinate 15y and inward
-direction toward negative x. The existing `EdgeWalk` and `FullSide` proofs
-provide the pattern. No new origin is eliminated by this checkpoint.
+1. [FromTiling](FromTiling.lean) defines the ordered-field dissection and derives both readings of the base. The selection, opposite bank and stop are obtained geometrically. The proof permits T-junctions and reflections.
+2. [TrapezoidBlock](TrapezoidBlock.lean) derives the three local laws of the incidence checker. [LegCuts](LegCuts.lean) proves the boundary tests for a run of length 80. [Separation](Separation.lean) uses the finite planar Helly theorem to justify the strict overlap test. [EndpointBalance](EndpointBalance.lean) treats directed endpoints, including a tile straddling a joint. [ReplyRead](ReplyRead.lean) covers the six side assignments and the two signs.
+3. [Thirteen](Thirteen.lean) combines the kernel checks on the 13 trapezoid traces. [LocatedBlock](LocatedBlock.lean) forces the ten direct and six inverse tiles at one of 29 offsets.
+4. [FourCuts](FourCuts.lean) treats the length-64 run of the grid. [GridBridge](GridBridge.lean) derives the grid checker assumptions. [EightOffsets](EightOffsets.lean) combines 14 initial cases, four left-end and three right-end cases. [Counts by offset](grid_counts.csv) identify each trace. Trapezoid and grid exclusions can refer to the same offset because they exclude different local patterns.
+5. [RUP423](RUP423.lean) proves the reverse unit propagation checker sound. [Clause423](Clause423.lean) and [GridClause](GridClause.lean) justify the initial clauses. The three audits [04](Audit04.lean), [05](Audit05.lean) and [06](Audit06.lean) examine 217 declarations. Audit06 includes two rejection tests per grid trace.
+
+Further corner and branch restrictions, including the fixed-position counts in B08, are outside this theorem.

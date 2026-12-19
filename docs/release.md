@@ -1,13 +1,18 @@
-# Public review draft 6
+# Review draft 7 · The eight-offset theorem in Lean
 
-J.J.Tébar · 19 December 2026 · [v0.6.0-review](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.6.0-review)
+J.J.Tébar · 19 December 2026 · [v0.7.0-review](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.7.0-review)
 
-## Changes since draft 5
+A dissection of the (141,192,192) triangle into congruent (4,15,16) triangles would admit a reading of the base with a 16-tile triangular grid starting at one of **16, 31, 46, 61, 65, 69, 73, 77**. The choice of end and grid is existential. **The existence of a dissection remains open.**
 
-* Theorem 4.1 has a Lean proof over the reals for every coprime pair in the stated family and every positive integer scale through f. Grid existence is checked separately.
-* The Section 6 proof now has a formal growth and inventory argument from selected-run data. The two exclusion inputs are explicit. The Section 7 finite class argument starts from nine covering conditions.
-* Appendix G, the claim register and the verification guide identify the scope of each formal proof. The previous reviews concern earlier versions. Expert review of the definitions and geometric reductions remains welcome.
+## Changes since draft 6
 
-The PDF is a prerelease asset. The tagged source includes the proofs and certificates. [Reproduction instructions](verification.md) cover the Python checks and both Lean audits. The root SHA256.txt lists the distributed files other than itself. No DOI has been assigned by this release.
+* Lean derives the base selection, opposite bank and inventory from a dissection, with reflections and T-junctions allowed.
+* The geometric proofs justify the initial clauses, including boundary cuts, overlap and signed incidence. Kernel reduction checks the 13 trapezoid exclusions and 21 grid exclusions.
+* `Trace423.eight_offsets` gives the eight alternatives. `Trace423.eight_selected` retains the local data in the same chart. Neither statement assumes external exclusions.
+* The release retains the rigidity proof through k = f. The branch-specific fixed placements and the remaining questions at origin 61 have separate evidence. Expert review of the definitions and proof is welcome.
 
-All eight origins remain open. No new tile count is decided.
+## Verification
+
+The attached preprint describes the result in Section 6 and Appendix G. For an isolated check of the block theorem, extract `Block06.zip`, enter the Block06 directory and run `python -I -S run_all.py` with the pinned Lean toolchain. The attached audit log records 185 modules and 217 axiom reports. The numbering of this standalone package is independent of the draft version.
+
+The tagged repository also contains the integrated code, the original certificates and the full reproduction guide in `docs/verification.md`. The top-level SHA256.txt covers the distributed source files other than itself. No DOI has been assigned by this release.

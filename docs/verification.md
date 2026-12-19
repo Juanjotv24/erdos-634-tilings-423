@@ -1,4 +1,4 @@
-# Replaying review draft 6
+# Replaying review draft 7
 
 Use CPython 3.12 from the repository root. The nine groups below use the standard library only. Run without optimization. The runner isolates imports, checks the local manifests and stops on failure. No compiler, SAT solver, downloaded evidence or saved search state is needed.
 
@@ -84,18 +84,23 @@ python -I -S ../code/lean/geometry/run_all.py --project .
 cd ..
 ~~~
 
-Run the commands in the pinned toolchain environment. The two audit scripts use only Python's standard library. The first checks ten declarations in the Lake project and five in Boundary423.lean. The second rebuilds the geometry sources and checks 309 reports. All reports must use only propext, Classical.choice and Quot.sound. The 324 reports include supporting lemmas. They do not count independent results.
+Run the commands in the pinned toolchain environment. The two audit scripts use only Python's standard library. The first checks ten declarations in the Lake project and five in Boundary423.lean. The second rebuilds the geometry sources and checks 526 reports. All reports must use only propext, Classical.choice and Quot.sound. The 541 reports include supporting lemmas. They do not count independent results.
 
-For a core-only run, enter code/lean/geometry and run `python -I -S run_all.py`. It checks 297 reports. The additional 12 reports require the built Lake project and include the general real theorem. Generated files stay in the ignored .build directory.
+For a core-only run, enter code/lean/geometry and run `python -I -S run_all.py`. It checks 514 reports. The additional 12 reports require the built Lake project and include the general real theorem. Generated files stay in the ignored .build directory.
 
 | Claim | Lean entry point | Scope |
 | --- | --- | --- |
 | R02, R05 | [RealRigidity](../code/lean/geometry/RealRigidity.lean), [GridExistence](../code/lean/geometry/GridExistence.lean) | The short-length arithmetic is supplied by the Lake project. Uniqueness concerns regions. The grid list has length k². |
-| B01, B04 | [Block423](../code/lean/geometry/Block423.lean) | Growth and inventory from Scene, Selected and Block.Base. The [selection lemma](../code/lean/geometry/Selection.lean) concerns a legal word. The geometric extraction is pending. |
-| B03, B05 | [Block423](../code/lean/geometry/Block423.lean) | forcedH4 and eightOrigins take the relevant exclusions as inputs. Use the forced-block Python group to replay certificates separately. |
+| B01, B04 | [FromTiling](../code/lean/geometry/FromTiling.lean) | The dissection supplies the selected run and the inventory of three length-15 edges. |
+| B02, B03 | [TrapezoidBlock](../code/lean/geometry/TrapezoidBlock.lean) | All 13 trapezoid exclusions and the resulting H(4) grid. |
+| B05 | [EightOffsets](../code/lean/geometry/EightOffsets.lean) | All 21 grid exclusions. The conclusion asserts existence of a suitable directed reading. |
 | D01 | [MinimumClasses](../code/lean/geometry/MinimumClasses.lean) | Given nine covering conditions, at least five classes and the eight masks at equality. The derivation of the conditions is outside this proof. |
 
-See the [rigidity proof map](../code/lean/geometry/rigidity.md) and [block hypotheses](../code/lean/geometry/block.md). Both GitHub workflows run on pushes and pull requests.
+See the [rigidity proof map](../code/lean/geometry/rigidity.md) and [block proof map](../code/lean/geometry/block.md). Both GitHub workflows run on pushes and pull requests.
+
+### Standalone verification of Section 6
+
+The release asset `Block06.zip` contains the exact reduction in isolation. Extract it and run `python -I -S run_all.py` inside its Block06 directory with the pinned Lean toolchain. This checks 185 modules and 217 axiom reports, already counted in the repository audit. The attached `Block06-audit.txt` records a clean run. The two input sets have 34 compressed traces in total. The repository reads them from `certificates/forced-block/`. The standalone package keeps them in `raw/` and `grid_raw/`. Both runners regenerate and compare the Lean input files before checking the proofs. The logical results concern the data checked by the Lean kernel. Python checks the mapping from gzip archives to generated sources.
 
 ## Timing and positive controls
 

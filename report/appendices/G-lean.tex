@@ -1,8 +1,8 @@
 \section{Scope of the Lean proofs}\label{app:lean}
 The files in \texttt{code/lean/geometry} complement the arithmetic
-project in \texttt{lean/}. The main distinction is between a
-theorem about a whole similar triangle and an implication about
-a selected portion of the boundary of the isosceles target.
+project in \texttt{lean/}. Two results begin with a dissection.
+One concerns similar enlargements. The other concerns the
+specific isosceles target of \S6.
 
 \paragraph{Grid rigidity (R05).}
 In \texttt{RealRigidity.lean}, the theorem
@@ -33,21 +33,62 @@ Thus the boundary conditions used by the interior descent are
 derived in Lean. The half-turn pairing result beyond $f$ remains
 a separate written argument.
 
-\paragraph{The selected run (B01, B04).}
-In \texttt{Block423.lean}, \texttt{Forced.inventory423} assumes a
-local packing covering the requisite wedge, an oriented run with
-its start, stop and opposite bank, and the base length inventory.
-It derives exactly three base sides of length 15 and the alternative
-$H(4)$ or $T(5,1)$ with an interchange at $X(0,1)$.
-The selection proof for an abstract legal word is separate.
-Deriving all the inputs together from a dissection is still required.
+\paragraph{The isosceles target (B01, B04).}
+The formal definition of a dissection appears in
+\texttt{FromTiling.lean} as \texttt{Forced.Dissection423}. It uses a finite list of tiles over a
+linearly ordered field. In the oblique chart of \S6, the squared
+norm is $256x^2+465xy+225y^2$. The target is
+\[
+  y\ge0,\qquad x+y\le K,\qquad 256x+209y\ge0,\qquad 16K=141 .
+\]
+Its vertices are $(0,0)$, $(K,0)$ and $(K-48,48)$.
+The definition requires the specified tile shape, containment,
+coverage and disjoint interiors for distinct tiles.
+The list length is immaterial. Identical repeated entries represent
+one region. Reading the base in both directions supplies the
+selected run, the stop and the opposite bank in the same chart.
+The inventory gives exactly three base edges of length 15.
 
-\paragraph{Conditional and finite conclusions.}
-The theorem \texttt{Forced.forcedH4} uses the relevant exclusion
-among thirteen trapezoid placements. The theorem
-\texttt{Forced.eightOrigins} also uses the exclusions at the
-twenty-one rejected grid origins. These are hypotheses in Lean.
-The Python checks remain separate. Given the nine covering
-conditions of D01, \texttt{MinimumClasses.lean} proves the lower
-bound of five and the eight masks at equality. It does not derive
-the covering conditions from the geometry.
+\paragraph{Certificate soundness (B02, B03).}
+The boundary tests measure a segment between marked cuts by a
+sum of tile lengths. A change of chart handles the legs.
+The overlap test uses a finite planar Helly argument for strict
+half-planes. For the incidence rule, examine the two sides of each
+ray by successive one-sided limits. A tile may straddle a joint on
+the opposite bank. In this case the reply can occur on the other
+ray. The scalar projection and signed area determine the third
+vertex for each of the six side assignments and two signs.
+These arguments justify the initial clauses. Lean then checks the
+reverse unit propagation steps by kernel reduction on explicit
+integer data. Python translates the compressed files and compares
+the translations with those data.
+
+The thirteen trapezoid traces exclude the exchange alternative.
+The conclusion of \texttt{Trace423.forced\_h4} supplies all ten direct and six
+inverse tiles of the block. The ordinary grid rigidity theorem
+is not needed for this implication.
+
+\paragraph{The eight offsets (B05).}
+The grid has four consecutive base edges of length 16.
+The three internal breaks on this run are forced.
+For this pattern the checker uses the grid itself, the opposite
+bank condition and the boundary tests for a run of length 64.
+Among 29 offsets, the three groups of 14, four and three exclusions
+use 9,852 initial clauses and 2,240 propagation steps.
+The theorem \texttt{Trace423.eight\_offsets} in
+\texttt{EightOffsets.lean} gives a directed base reading with
+\[
+  u\in\{16,31,46,61,65,69,73,77\}.
+\]
+The theorem \texttt{Trace423.eight\_selected} retains the
+inventory and bank data for that same choice.
+Neither theorem assumes an external exclusion. The choice is
+existential. The result gives no realization of any candidate
+and leaves the later corner and branch restrictions to their
+separate arguments.
+
+\paragraph{Finite class argument.}
+The finite argument in
+\texttt{MinimumClasses.lean} assumes the nine covering conditions of D01. It proves the lower bound of five and
+the eight masks at equality. The geometric derivation of the
+covering conditions remains outside that proof.
