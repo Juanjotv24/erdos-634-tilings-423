@@ -11,3 +11,4 @@ __pycache__/
 /main.pdf
 /report/main.pdf
 /lean/.lake/
+/code/lean/geometry/.build/

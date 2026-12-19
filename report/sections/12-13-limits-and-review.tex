@@ -61,12 +61,13 @@ They supply the geometric alternatives used before any trapezoid
 certificate. The five-class exclusion D04 is independent of them.
 
 \paragraph{Scope of formal checking.}
-The accompanying Lean project covers the short-length lemma and
-specific arithmetic implications. A separate core Lean file checks
-five numerical steps of \S\S5 and 7. The extraction of the grids,
-the sector arguments, the full rigidity theorems and the geometric
-soundness of the certificate checkers have not been formalized.
-These checks do not discharge the geometric obligations.
+Lean checks Theorem 4.1 over the reals, including the boundary
+case $k=f$. It also checks the growth and inventory in \S6 from
+local data for a selected run, as well as the finite part of D01.
+The passage from an arbitrary tiling to those local data and the
+geometric soundness of the certificate checkers remain outside
+the formal proof. Appendix G records the precise scope. The AI
+reviews of earlier drafts do not cover the new formalization.
 A second algorithm in this release rebuilds unit propagation from
 unordered support sets. Both implementations come from the same
 project. No independent group has reimplemented the full proof chain.

@@ -1,0 +1,53 @@
+\section{Scope of the Lean proofs}\label{app:lean}
+The files in \texttt{code/lean/geometry} complement the arithmetic
+project in \texttt{lean/}. The main distinction is between a
+theorem about a whole similar triangle and an implication about
+a selected portion of the boundary of the isosceles target.
+
+\paragraph{Grid rigidity (R05).}
+In \texttt{RealRigidity.lean}, the theorem
+\texttt{Rows.rigidity\_real} takes coprime integers $0<e<f$, a
+dissection of $\Delta_k$ and the bound $k\le f$. In the chart
+with basis lengths $b,c$ and difference of length $a$, the target is
+$x,y\ge0$, $x+y\le k$. Each tile is a closed triangle specified
+by three half-planes and vertices with the prescribed distances.
+The dissection gives containment, coverage and disjoint interiors
+of distinct tiles. No restriction on directions or on junctions
+is imposed. The Cartesian version takes a basis of the stated
+lengths and the corresponding Cartesian measurements.
+
+The conclusion equates the collections of regions in both
+directions, comparing closed sets and interiors. Repeating an
+identical list entry changes neither collection. Separately,
+\texttt{GridExistence.lean} proves coverage and packing of the
+ordinary list of $k^2$ tiles for every positive $k$.
+
+\paragraph{Why the endpoint is included.}
+For $k=f$, short partitions alone need not force the bottom word.
+The proof first finds a whole $c$-edge along the long boundary
+and rules out an indefinitely continuing sequence of $\beta$
+corners by an integer recurrence. This supplies a $b$-edge on
+the bottom. The remaining length is $(k-1)b$. The short-length
+lemma now applies, as it does to the successive exposed rows.
+Thus the boundary conditions used by the interior descent are
+derived in Lean. The half-turn pairing result beyond $f$ remains
+a separate written argument.
+
+\paragraph{The selected run (B01, B04).}
+In \texttt{Block423.lean}, \texttt{Forced.inventory423} assumes a
+local packing covering the requisite wedge, an oriented run with
+its start, stop and opposite bank, and the base length inventory.
+It derives exactly three base sides of length 15 and the alternative
+$H(4)$ or $T(5,1)$ with an interchange at $X(0,1)$.
+The selection proof for an abstract legal word is separate.
+Deriving all the inputs together from a dissection is still required.
+
+\paragraph{Conditional and finite conclusions.}
+The theorem \texttt{Forced.forcedH4} uses the relevant exclusion
+among thirteen trapezoid placements. The theorem
+\texttt{Forced.eightOrigins} also uses the exclusions at the
+twenty-one rejected grid origins. These are hypotheses in Lean.
+The Python checks remain separate. Given the nine covering
+conditions of D01, \texttt{MinimumClasses.lean} proves the lower
+bound of five and the eight masks at equality. It does not derive
+the covering conditions from the geometry.

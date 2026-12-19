@@ -1,16 +1,13 @@
-# Public review draft 5
+# Public review draft 6
 
-The GitHub prerelease v0.5.0-review records the 18 December 2026 version by J.J.Tébar. The PDF is a release asset. Use the source archive or clone the tagged commit to run the checks. The public version updates authorship and citation metadata. Its mathematical results and proof files match the audited draft 5.
+J.J.Tébar · 19 December 2026 · [v0.6.0-review](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.6.0-review)
 
-## Reproducing the snapshot
+## Changes since draft 5
 
-Follow the [verification instructions](verification.md). The root SHA256.txt lists the distributed source files other than itself. The [evidence inventory](manifest.csv) gives sizes and digests for individual inputs. Paths are relative to the containing folder. The Lean sources are ordinary files, with Mathlib pinned in the lock file. Compiled dependencies and generated tables are excluded.
+* Theorem 4.1 has a Lean proof over the reals for every coprime pair in the stated family and every positive integer scale through f. Grid existence is checked separately.
+* The Section 6 proof now has a formal growth and inventory argument from selected-run data. The two exclusion inputs are explicit. The Section 7 finite class argument starts from nine covering conditions.
+* Appendix G, the claim register and the verification guide identify the scope of each formal proof. The previous reviews concern earlier versions. Expert review of the definitions and geometric reductions remains welcome.
 
-## Before a later archival release
+The PDF is a prerelease asset. The tagged source includes the proofs and certificates. [Reproduction instructions](verification.md) cover the Python checks and both Lean audits. The root SHA256.txt lists the distributed files other than itself. No DOI has been assigned by this release.
 
-1. Record expert review of the geometric reductions and any corrections. Repeat the optional C++ filters in a compatible environment.
-2. Update the version, citation and paper. Include an archive DOI only after it has been assigned.
-3. Refresh the individual manifests, evidence inventory and root manifest. Check that the release tree contains no embedded repositories or private paths.
-4. Test a clean checkout and confirm both CI jobs. Attach the matching preprint and record the MIT and CC BY 4.0 licensing scopes when archiving.
-
-This draft makes no claim to settle the specified triangle or the question of all tile counts.
+All eight origins remain open. No new tile count is decided.

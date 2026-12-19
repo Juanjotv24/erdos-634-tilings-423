@@ -1,4 +1,4 @@
-# Replaying review draft 5
+# Replaying review draft 6
 
 Use CPython 3.12 from the repository root. The nine groups below use the standard library only. Run without optimization. The runner isolates imports, checks the local manifests and stops on failure. No compiler, SAT solver, downloaded evidence or saved search state is needed.
 
@@ -79,11 +79,23 @@ From the repository root, use the toolchain pinned in lean/lean-toolchain (4.38.
 cd lean
 lake exe cache get
 lake build
+python -I -S ../code/lean/audit.py
+python -I -S ../code/lean/geometry/run_all.py --project .
 cd ..
-python -I -S code/lean/audit.py
 ~~~
 
-Lake builds the ten statements listed in Erdos634/Audit.lean. Boundary423.lean remains a separate core Lean file outside Lake. The final Python command runs both files using the pinned toolchain and checks ten plus five reports. Each listed theorem must have exactly one report. The only permitted axioms are propext, Classical.choice and Quot.sound. A missing result, a duplicate, sorryAx or any other unapproved axiom fails this check. Scope is limited to the exact arithmetic statements. GitHub Actions has separate jobs for Python verification and the Lean build with axiom audit.
+Run the commands in the pinned toolchain environment. The two audit scripts use only Python's standard library. The first checks ten declarations in the Lake project and five in Boundary423.lean. The second rebuilds the geometry sources and checks 309 reports. All reports must use only propext, Classical.choice and Quot.sound. The 324 reports include supporting lemmas. They do not count independent results.
+
+For a core-only run, enter code/lean/geometry and run `python -I -S run_all.py`. It checks 297 reports. The additional 12 reports require the built Lake project and include the general real theorem. Generated files stay in the ignored .build directory.
+
+| Claim | Lean entry point | Scope |
+| --- | --- | --- |
+| R02, R05 | [RealRigidity](../code/lean/geometry/RealRigidity.lean), [GridExistence](../code/lean/geometry/GridExistence.lean) | The short-length arithmetic is supplied by the Lake project. Uniqueness concerns regions. The grid list has length k². |
+| B01, B04 | [Block423](../code/lean/geometry/Block423.lean) | Growth and inventory from Scene, Selected and Block.Base. The [selection lemma](../code/lean/geometry/Selection.lean) concerns a legal word. The geometric extraction is pending. |
+| B03, B05 | [Block423](../code/lean/geometry/Block423.lean) | forcedH4 and eightOrigins take the relevant exclusions as inputs. Use the forced-block Python group to replay certificates separately. |
+| D01 | [MinimumClasses](../code/lean/geometry/MinimumClasses.lean) | Given nine covering conditions, at least five classes and the eight masks at equality. The derivation of the conditions is outside this proof. |
+
+See the [rigidity proof map](../code/lean/geometry/rigidity.md) and [block hypotheses](../code/lean/geometry/block.md). Both GitHub workflows run on pushes and pull requests.
 
 ## Timing and positive controls
 
@@ -95,4 +107,4 @@ On Linux with GNU C++17 run `python code/results/prior-checks/regenerate.py` to 
 
 ## Build the paper
 
-Run `pdflatex -halt-on-error report/main.tex` twice at the root. The combined PDF contains §§1–13 and Appendices A–F. The standard-library replays do not depend on the LaTeX build.
+Run `pdflatex -halt-on-error report/main.tex` twice at the root. The combined PDF contains §§1–13 and Appendices A–G. The standard-library replays do not depend on the LaTeX build.

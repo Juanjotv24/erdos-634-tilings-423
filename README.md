@@ -1,8 +1,10 @@
 # On tiling the (141,192,192) triangle with 423 copies of the (4,15,16) triangle: partial results related to Erdős Problem #634
 
-**J.J.Tébar** · [Download the preprint (PDF)](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/download/v0.5.0-review/Erdos_634_Tebar_Review_05.pdf) · [Release and source archive](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.5.0-review)
+**J.J.Tébar** · [Download the preprint (PDF)](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/download/v0.6.0-review/Erdos_634_Tebar_Review_06.pdf) · [Release and source archive](https://github.com/Juanjotv24/erdos-634-tilings-423/releases/tag/v0.6.0-review)
 
-**Review draft 5 · 18 December 2026 · The tiling question remains open.** Read the [LaTeX draft](report/main.tex), [claim register](docs/claims.csv) and [corrections](reviews/corrections.md). The geometry awaits expert review. Lean checks the short-length lemma and selected arithmetic steps.
+**Review draft 6 · 19 December 2026 · The tiling question remains open.** Read the [LaTeX draft](report/main.tex), [claim register](docs/claims.csv) and [corrections](reviews/corrections.md). Expert review is welcome.
+
+**New in draft 6.** [Theorem 4.1 in Lean](code/lean/geometry/RealRigidity.lean) proves rigidity for every coprime pair in the family through $k=f$, including the endpoint. [The block proof](code/lean/geometry/Block423.lean) now derives growth and the base inventory from a selected run with local boundary data. Extracting those data from an arbitrary tiling and verifying the exclusion certificates in Lean remain open tasks. [Formalization guide](docs/verification.md#lean) · [Scope and proof map](report/appendices/G-lean.tex).
 
 ## Two questions
 
@@ -14,7 +16,7 @@ The second question concerns a different target. Can the isosceles triangle $T_3
 
 | Topic | Status | What follows |
 |---|---|---|
-| Similar enlargements | PROVED · CONSTRUCTION | The two bounds meet for $e=1$. |
+| Similar enlargements | PROVED · CONSTRUCTION | Lean checks grid uniqueness through $k=f$. The two bounds meet for $e=1$. |
 | Half-turn pairing | CONDITIONAL | Below $e+f$, a different tiling must violate pairing along an interior edge of length $f^2-e^2$. |
 | Local geometry | CERTIFIED · CONSTRUCTION | Four regular apex steps are sharp. Strips show that a fifth tile starting at the small angle need not force four base edges of length 15. |
 | Boundary reduction | PROVED · CERTIFIED | Geometry forces three base edges of length 15. Thirteen certificates give the 16-tile block. Eight origins survive. |
@@ -36,12 +38,17 @@ pdflatex -halt-on-error report/main.tex
 
 The first command verifies nine groups, then rebuilds unit propagation in 184 proofs. In two draft 4 runs the Python checks took 123 and 217 seconds. Runtime depends on hardware and system load. Omit `--export` to skip the derived tables. See [verification](docs/verification.md) for individual commands, optional OR-Tools, Lean and catalogue regeneration.
 
-* [Report](report/main.tex) includes [local geometry](report/sections/05-local.tex), [orientation classes](report/sections/07-classes.tex), computational methods and six appendices.
+* [Report](report/main.tex) includes [local geometry](report/sections/05-local.tex), [orientation classes](report/sections/07-classes.tex), computational methods and seven appendices.
 * [Claim register](docs/claims.csv) lists 85 results, limits and questions in dependency order. [Proof inventory](docs/manifest.csv) maps replay groups to files.
 * `code/results/` contains the individual runners. `certificates/` holds compressed proof inputs. The constructions are rebuilt from integer templates.
-* [Lean project](lean/README.md) and [boundary arithmetic](code/lean/Boundary423.lean) describe the formal subset. See the [audit](reviews/audit.md) and [release checklist](docs/release.md).
+* [Rigidity](code/lean/geometry/rigidity.md), [block growth](code/lean/geometry/block.md) and [arithmetic](lean/README.md) describe the formal proofs. See the [audit](reviews/audit.md) and [release checklist](docs/release.md).
 
-The compiled preprint is attached to the GitHub prerelease. The source archive includes the code, Lean files and proof inputs. The [axiom audit](code/lean/audit.py) runs the ten Lake checks and the five standalone checks together after the Lake build.
+The compiled preprint is attached to the GitHub prerelease. The source archive includes the code, Lean files and proof inputs. After building the [Lean project](lean/README.md), run both audits from the repository root with the pinned toolchain. The [verification guide](docs/verification.md#lean) also gives the Lean-core-only command.
+
+~~~sh
+python -I -S code/lean/audit.py
+python -I -S code/lean/geometry/run_all.py --project lean
+~~~
 
 ## Reviewing the work
 
@@ -49,4 +56,4 @@ The first priority is the geometric argument in Lemma 6.1 and Proposition 6.2. T
 
 ## Citation and reuse
 
-Cite J.J.Tébar, the title, review draft 5 (v0.5.0-review), 18 December 2026 and the claim IDs used. See [CITATION.cff](CITATION.cff). The [license](LICENSE) covers original code under MIT and original text, figures, data and certificates under CC BY 4.0.
+Cite J.J.Tébar, the title, review draft 6 (v0.6.0-review), 19 December 2026 and the claim IDs used. See [CITATION.cff](CITATION.cff). The [license](LICENSE) covers original code under MIT and original text, figures, data and certificates under CC BY 4.0.

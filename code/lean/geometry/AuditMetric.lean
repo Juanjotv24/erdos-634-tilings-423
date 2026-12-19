@@ -1,0 +1,43 @@
+import UnitCheck
+import PlaneBridge
+
+#print axioms Seam.chart_identity
+#print axioms Seam.distance_symm
+#print axioms Seam.step_distance
+#print axioms Seam.sq_unique
+#print axioms Seam.recover_parameter
+#print axioms Seam.HasLength.swap
+#print axioms Seam.Marked.cycle
+#print axioms Seam.Marked.flip
+#print axioms Seam.Shape.choose
+#print axioms Seam.Shape.normal
+#print axioms Seam.blend_val
+#print axioms Seam.Shape.solid
+#print axioms Seam.coordinates
+#print axioms Seam.zero_right
+#print axioms Seam.chart_value
+#print axioms Seam.on_line
+#print axioms Seam.above_line
+#print axioms Seam.Shape.regular_one
+#print axioms Seam.first_vertex
+#print axioms Seam.other_vertex
+#print axioms Seam.Marked.closed_second
+#print axioms Seam.whole_edge
+#print axioms Seam.cast_pos
+#print axioms Seam.reciprocal_pos
+#print axioms Seam.along_metric
+#print axioms Seam.level_metric
+#print axioms Seam.Dissection.tiling
+#print axioms Seam.Angles.rules
+#print axioms Seam.grid_without_metric
+#print axioms Seam.direct_shape
+#print axioms Seam.inverse_shape
+#print axioms Seam.grid_shape
+#print axioms Seam.unit_closed
+#print axioms Seam.unit_dissection
+#print axioms Seam.unit_angles
+#print axioms Seam.unit_side
+#print axioms Seam.unit_caps
+#print axioms Seam.unit_grid
+#print axioms Seam.cartesian_iff
+#print axioms Seam.metric_from_plane

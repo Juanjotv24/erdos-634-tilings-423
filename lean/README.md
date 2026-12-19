@@ -30,11 +30,8 @@ On Windows, `setup.ps1` installs `elan` if needed and runs both commands.
 The proofs in `ShortLengths.lean` follow the written proof of Lemma 4.2
 (`report/sections/04-rigidity.tex`): reduction modulo `f`, coprimality, then size bounds.
 
-## What is not formalized
+## Geometry and remaining scope
 
-Only the arithmetic above is checked. The geometric steps that turn a tiling into these
-equations are not formalized. These include the boundary partitions, the extraction of `H(4)`,
-the chord argument and the rigidity theorems. So are the certificates and constructions of
-§5–§10. For example, `side_multiple_64` checks the divisibility step of O09, not the chord
-obstruction itself. The claims above keep their status in `claims.csv`; Lean confirms only
-the listed arithmetic.
+This Lake package supplies the arithmetic used by the [geometry modules](../code/lean/geometry/). Follow the [full audit instructions](../docs/verification.md#lean) to check Theorem 4.1 over the reals and the conditional block results. Running Lake alone checks only this package.
+
+The selected-run geometry and the certificate exclusions remain inputs to the block reduction. The chord obstruction still uses a written geometric argument. The Python checkers for Sections 5–10 are separate from the Lean proofs.

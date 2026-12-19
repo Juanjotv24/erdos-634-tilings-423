@@ -31,3 +31,7 @@ Draft 4 adds the local, construction, five-class, six-class and prior-check grou
 ## Draft 5 packaging
 
 The Lean workflow keeps the standalone file outside Lake and checks all fifteen axiom reports together. The release tree contains a regular directory of Lean sources. The PDF build entry point is report/main.tex and the PDF is kept as a release attachment. The case study, labels and conclusions are unchanged. Timings are observations on individual machines.
+
+## Draft 6 formalization
+
+The old description of Lean as arithmetic only is superseded. R05 now has a proof over the reals in the specified chart. B01 and B04 have a formal growth and inventory argument after selection. B03 and B05 still need the external exclusions as inputs. D01 has a formal finite reduction given its nine covering conditions. See [Appendix G](../report/appendices/G-lean.tex). No earlier audit is attributed to the new Lean modules.

@@ -1,9 +1,9 @@
-name: Lean arithmetic
+name: Lean proofs
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  arithmetic:
+  proofs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -15,3 +15,6 @@ jobs:
           use-mathlib-cache: 'true'
       - name: Check all fifteen axiom reports
         run: python3 -I -S code/lean/audit.py
+      - name: Check rigidity, block growth and finite class reductions
+        working-directory: lean
+        run: python3 -I -S ../code/lean/geometry/run_all.py --project .
